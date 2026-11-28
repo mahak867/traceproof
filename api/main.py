@@ -190,7 +190,7 @@ def parse_claim_text(text: str, old: dict) -> tuple[dict, list]:
             ev = [m.group(1)]
             a["txn_id"] = m.group(1)
     elif k == "counterfactual":
-        m = re.search(r"risk\s+([\d.]+);\s*excluding\s+(\d+)\s+transfers lowers it to\s+([\d.]+)", text)
+        m = re.search(r"risk\s+([\d.]+);\s*excluding\s+(\d+)\s+transfers? lowers it to\s+([\d.]+)", text)
         if m:
             a["base"], a["after"] = float(m.group(1)), float(m.group(3))
             n = int(m.group(2))

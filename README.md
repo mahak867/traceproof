@@ -10,9 +10,9 @@
 
 ## The problem
 
-India lost an estimated **₹22,495 crore** to cyber fraud in 2025, mostly through investment scams. The stolen money is laundered through networks of **mule accounts**, and banks have reported **24.67 lakh** of them to authorities.
+Indians reported losses of **₹22,495 crore** to cyber fraud in 2025, about three-quarters of it from investment scams, and complaints rose 24% ([ThePrint](https://theprint.in/india/cybercrime-saw-24-spike-in-2025-indians-lost-rs-22495-crore-mainly-in-investment-scams/2859930)). The money is laundered through **mule accounts**: 24.67 lakh Layer-1 mule accounts had been shared through the I4C Suspect Registry ([ThePrint](https://theprint.in/india/special-i4c-registry-led-to-blocking-of-rs-8031-cr-cyber-fraud-funds-govt/2802007)).
 
-Detection has improved: tools such as RBI's MuleHunter.AI now flag suspicious accounts at scale. The bottleneck has moved to **investigation**. For every alert, an analyst must manually trace a multi-hop network and write a suspicious transaction report (STR) for FIU-IND, within PMLA deadlines. Meanwhile the money keeps moving, often abroad.
+Detection has improved: tools such as RBI's MuleHunter.AI now flag suspicious accounts at scale. The bottleneck has moved to **investigation**. For every alert, an analyst must manually trace a multi-hop network and write a suspicious transaction report (STR) for FIU-IND, within seven working days of the Principal Officer being satisfied that it is suspicious (PML Rules, Rule 8). Meanwhile the money keeps moving, often abroad.
 
 ## What TraceProof does
 
@@ -112,6 +112,15 @@ First start builds the synthetic ledger and model (seed 1, hard mode, a few seco
 API docs: http://localhost:8000/docs. Tests: `pytest -q`. Screenshots: `python scripts/demo_screenshots.py` (writes `results/fig/demo_*.png`). Post-quantum (ML-DSA) signing of audit entries switches on automatically if `liboqs-python` is installed; it is not required.
 
 ![demo](results/fig/demo_1_overview.png)
+
+## Real-data validation
+
+| Dataset | Baseline | TraceProof features | Notes |
+|---|---|---|---|
+| **Elliptic** (real Bitcoin, 203,769 txs; train time steps 1-34, test 35-49) | Random forest, all features: illicit F1 **0.805** | GBM + neighbour aggregation: illicit F1 **0.814**, precision 0.93 | Our RF baseline matches the published range; the gain over it is small |
+| **IBM AMLworld HI-Small** (5.08M txs, temporal 60/20/20) | Transaction features only: minority F1 **15.9** | + account + neighbour features: minority F1 **45.4**, precision 71.6 | Below published GNN results on this benchmark; reproducing Multi-GNN is next |
+
+Run: `python scripts/real_elliptic.py <dir>` and `python scripts/real_amlworld.py <csv>` (datasets from Hugging Face mirrors of Elliptic and IBM AMLworld). Account features are computed from transaction structure over the whole graph (no labels), as in transductive graph benchmarks.
 
 ## How we will measure it
 

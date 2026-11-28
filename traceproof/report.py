@@ -46,7 +46,7 @@ def draft_str(pack, ledger: pd.DataFrame):
                                                         amount=float(r.amount), ts=str(r.ts), channel=r.channel, cross_border=1)))
     cf = pack["counterfactual"]
     if cf["removed"]:
-        claims.append(dict(text=f"Model risk {cf['base']:.2f}; excluding {len(cf['removed'])} transfers lowers it to {cf['after']:.2f}.",
+        claims.append(dict(text=f"Model risk {cf['base']:.2f}; excluding {len(cf['removed'])} transfer{'s' if len(cf['removed']) != 1 else ''} lowers it to {cf['after']:.2f}.",
                            evidence=cf["removed"], asserts=dict(kind="counterfactual", base=cf["base"], after=cf["after"])))
     if pack["typologies"]:
         claims.append(dict(text="Observed pattern(s): " + ", ".join(pack["typologies"]).replace("_", " ") + ".",
