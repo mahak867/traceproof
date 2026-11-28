@@ -70,7 +70,35 @@ python scripts/summarize.py
 **Honest limitations.**
 - The data is synthetic and easier than real banking data, so real-world accuracy will be lower.
 - The checker catches 100% of *factual* errors because claims carry structured values. It does **not** judge *relevance*. In our example case it verified a true but weakly related overseas transfer. That is why analyst sign-off stays mandatory.
-- The drafter is currently a template. Swapping in an on-premise LLM and measuring its unsupported-claim rate is the next step.
+- The drafter in the table above is a template. LLM drafter results are below.
+
+### LLM drafter results (Nov 2026)
+
+We replaced the template with a small open-weights instruct model running locally on CPU (`traceproof/llm_draft.py`). The model sees the evidence pack and the ledger rows it cites, and must return JSON claims in the checker's schema. It also writes a 2-3 sentence free-text narrative. Settings: hard mode, seed 1, greedy decoding, top-ranked alerts.
+
+```bash
+pip install torch transformers
+python scripts/llm_eval.py 20                                         # Qwen2.5-0.5B-Instruct -> results/llm_eval.json
+python scripts/llm_eval.py 5 Qwen/Qwen2.5-1.5B-Instruct _qwen1.5b     # -> results/llm_eval_qwen1.5b.json
+```
+
+| | Qwen2.5-0.5B (20 alerts) | Qwen2.5-1.5B (5 alerts) |
+|---|---|---|
+| Structured claims generated (malformed JSON included) | 62 (6 malformed) | 20 (2 malformed) |
+| Fully verified by the checker | 4 (6.5%) | 6 (30%) |
+| Unsupported-claim rate **before** the checker | **93.5%** | **70%** |
+| Unsupported-claim rate **after** the checker (only verified claims kept) | **0%** | **0%** |
+| Main rejection reasons | evidence not involving the account (26), unknown claim type (13), wrong total (10) | wrong total (5), no evidence (3), counterfactual mismatch (2) |
+| Free-text narrative: unsupported IDs, amounts or dates | 5 / 96 mentions (5.2%) | 8 / 27 mentions (29.6%) |
+| Median CPU time per alert | 43 s | 110 s |
+
+**What this shows.** Small local models produce mostly unsupported structured claims. They add up totals wrongly, cite the wrong transactions and invent schema fields. The checker removes all of these, so every claim that reaches the analyst is provable. It also means the LLM adds little factual content: most verified claims were typology claims. The free-text narrative cannot be checked this way and contains invented amounts, so it should not go into a report.
+
+**Caveats.**
+- These are small samples on synthetic data. The 1.5B result comes from only 5 alerts, because the shared CPU was slow.
+- The checker verifies the `asserts` fields, not the sentence. With 0.5B, 2 of 8 numbers in the text of verified claims were unsupported (for example, a typology claim whose sentence talked about a "100%" reduction). The report should show text generated from the verified fields, not the model's own sentence.
+- The narrative check is done with regular expressions. It only catches IDs, amounts and dates, not false wording such as calling a domestic transfer "cross-border".
+- The 2% target is met only after the checker, and only because the checker throws most of the output away. A larger model or constrained decoding is needed to make LLM drafting useful.
 
 ### Robustness
 
@@ -149,10 +177,12 @@ Python · PyTorch Geometric · FastAPI · open-weights LLM on-site (Qwen / Llama
 
 - [x] End-to-end proof of concept on synthetic data (detect → explain → STR → check)
 - [ ] Reproduce the Multi-GNN baseline on IBM AMLworld
-- [ ] Add a cross-border exit pattern and Elliptic data
+- [x] Add a cross-border exit pattern and Elliptic data
+- [x] Real-data validation on Elliptic and IBM AMLworld HI-Small
+- [x] Adversarial robustness tests
 - [x] Explainer and counterfactual engine (v1)
 - [x] Evidence-constrained STR generator (template) and claim checker
-- [ ] Replace the template with an on-premise LLM and measure its unsupported-claim rate
+- [x] Replace the template with an on-premise LLM and measure its unsupported-claim rate (first small-model results)
 - [x] Analyst dashboard and regulator replay view
 - [x] Hash-chained audit log and kill switch
 - [ ] STR-Bench India v1 release

@@ -1,0 +1,433 @@
+[
+  {
+    "account": "ACC01167",
+    "typologies": [
+      "fan_out",
+      "cycle",
+      "cross_border_exit"
+    ],
+    "raw_output": "[\n    {\n        \"text\": \"ACC01167's transactions were associated with multiple cross-border exits.\",\n        \"evidence\": [\"TXN0065121\", \"TXN0065122\", \"TXN0061330\", \"TXN0043882\", \"TXN0010354\", \"TXN0046669\", \"TXN0016376\"],\n        \"asserts\": {\n            \"kind\": \"counterfactual\",\n            \"base\": 0,\n            \"after\": 1,\n            \"accounts\": [\"ACC01167\"],\n            \"amounts\": [2938364.12, 7286.47, 2893576.07, 18322.68, 3805.00, 3023.87],\n            \"channels\": [\"IMPS\", \"NEFT\", \"UPI\", \"NEFT\", \"UPI\", \"NEFT\"]\n        }\n    },\n    {\n        \"text\": \"The amount of transactions was significantly higher than expected.\",\n        \"evidence\": [\"TXN0065121\", \"TXN0065122\", \"TXN0061330\", \"TXN0043882\", \"TXN0010354\", \"TXN0046669\", \"TXN0016376\"],\n        \"asserts\": {\n            \"kind\": \"counterfactual\",\n            \"base\": 0,\n            \"after\": 1,\n            \"accounts\": [\"ACC01167\"],\n            \"amounts\": [2938364.12, 7286.47, 2893576.07, 18322.68, 3805.00, 3023.87],\n            \"channels\": [\"IMPS\", \"NEFT\", \"UPI\", \"NEFT\", \"UPI\", \"NEFT\"]\n        }\n    },\n    {\n        \"text\": \"The source and destination accounts were not consistent across transactions.\",\n        \"evidence\": [\"TXN0065121\", \"TXN0065",
+    "claims": [
+      {
+        "claim": {
+          "text": "ACC01167's transactions were associated with multiple cross-border exits.",
+          "evidence": [
+            "TXN0065121",
+            "TXN0065122",
+            "TXN0061330",
+            "TXN0043882",
+            "TXN0010354",
+            "TXN0046669",
+            "TXN0016376"
+          ],
+          "asserts": {
+            "kind": "counterfactual",
+            "base": 0,
+            "after": 1,
+            "accounts": [
+              "ACC01167"
+            ],
+            "amounts": [
+              2938364.12,
+              7286.47,
+              2893576.07,
+              18322.68,
+              3805.0,
+              3023.87
+            ],
+            "channels": [
+              "IMPS",
+              "NEFT",
+              "UPI",
+              "NEFT",
+              "UPI",
+              "NEFT"
+            ]
+          }
+        },
+        "verdict": "counterfactual mismatch"
+      },
+      {
+        "claim": {
+          "text": "The amount of transactions was significantly higher than expected.",
+          "evidence": [
+            "TXN0065121",
+            "TXN0065122",
+            "TXN0061330",
+            "TXN0043882",
+            "TXN0010354",
+            "TXN0046669",
+            "TXN0016376"
+          ],
+          "asserts": {
+            "kind": "counterfactual",
+            "base": 0,
+            "after": 1,
+            "accounts": [
+              "ACC01167"
+            ],
+            "amounts": [
+              2938364.12,
+              7286.47,
+              2893576.07,
+              18322.68,
+              3805.0,
+              3023.87
+            ],
+            "channels": [
+              "IMPS",
+              "NEFT",
+              "UPI",
+              "NEFT",
+              "UPI",
+              "NEFT"
+            ]
+          }
+        },
+        "verdict": "counterfactual mismatch"
+      }
+    ],
+    "narrative": "The account with ACC01167 appears suspicious due to its high risk level (1.0) and multiple inflows into the same account on different days, which could indicate cross-border transactions involving multiple parties. The highest amount in the list is $306,278.88, suggesting significant financial activity. Additionally, the presence of multiple counterfeits such as TXN0065121, TXN0065122, and TXN0011722 indicates potential manipulation or fraud within the system.",
+    "narrative_unsupported": [
+      "306,278.88"
+    ]
+  },
+  {
+    "account": "ACC00480",
+    "typologies": [
+      "fan_in",
+      "cycle"
+    ],
+    "raw_output": "[\n    {\n        \"text\": \"ACC00480's NEFT transactions have been detected as potentially suspicious due to the presence of 'fan_in' and 'cycle' typologies.\",\n        \"evidence\": [\"TXN0065674\", \"TXN0038568\", \"TXN0038297\", \"TXN0045073\", \"TXN0012998\", \"TXN0021633\"],\n        \"asserts\": {\n            \"kind\": \"typology\",\n            \"tags\": [\"fan_in\", \"cycle\"]\n        }\n    },\n    {\n        \"text\": \"The removal of 'TXN0065674' has reduced the risk from 1.0% to 0.476%, indicating potential improvements in model risk assessment.\",\n        \"evidence\": [\"TXN0065674\"],\n        \"asserts\": {\n            \"kind\": \"counterfactual\",\n            \"base\": 1.0,\n            \"after\": 0.476\n        }\n    },\n    {\n        \"text\": \"The removal of 'TXN0065674' has led to a reduction in the number of suspicious transactions by 100%, suggesting that this outlier may not represent a significant risk.\",\n        \"evidence\": [\"TXN0065674\"],\n        \"asserts\": {\n            \"kind\": \"typology\",\n            \"tags\": [\"fan_in\", \"cycle\"]\n        }\n    },\n    {\n        \"text\": \"The removal of 'TXN0065674' has resulted in a decrease in the total amount of suspicious transactions by 100%, further supporting the detection of these transactions as suspicious.\",\n        \"evidence\": [\"TXN0065674\"],\n        \"asserts\": {\n            \"kind\": \"typology\",\n            \"tags\": [\"fan_in\", \"cycle\"]\n        }\n    }\n]",
+    "claims": [
+      {
+        "claim": {
+          "text": "ACC00480's NEFT transactions have been detected as potentially suspicious due to the presence of 'fan_in' and 'cycle' typologies.",
+          "evidence": [
+            "TXN0065674",
+            "TXN0038568",
+            "TXN0038297",
+            "TXN0045073",
+            "TXN0012998",
+            "TXN0021633"
+          ],
+          "asserts": {
+            "kind": "typology",
+            "tags": [
+              "fan_in",
+              "cycle"
+            ]
+          }
+        },
+        "verdict": "verified"
+      },
+      {
+        "claim": {
+          "text": "The removal of 'TXN0065674' has reduced the risk from 1.0% to 0.476%, indicating potential improvements in model risk assessment.",
+          "evidence": [
+            "TXN0065674"
+          ],
+          "asserts": {
+            "kind": "counterfactual",
+            "base": 1.0,
+            "after": 0.476
+          }
+        },
+        "verdict": "verified"
+      },
+      {
+        "claim": {
+          "text": "The removal of 'TXN0065674' has led to a reduction in the number of suspicious transactions by 100%, suggesting that this outlier may not represent a significant risk.",
+          "evidence": [
+            "TXN0065674"
+          ],
+          "asserts": {
+            "kind": "typology",
+            "tags": [
+              "fan_in",
+              "cycle"
+            ]
+          }
+        },
+        "verdict": "verified"
+      },
+      {
+        "claim": {
+          "text": "The removal of 'TXN0065674' has resulted in a decrease in the total amount of suspicious transactions by 100%, further supporting the detection of these transactions as suspicious.",
+          "evidence": [
+            "TXN0065674"
+          ],
+          "asserts": {
+            "kind": "typology",
+            "tags": [
+              "fan_in",
+              "cycle"
+            ]
+          }
+        },
+        "verdict": "verified"
+      }
+    ],
+    "narrative": "The account with ACC00480 appears suspicious due to its high risk level (1.0) and multiple inflows into it, which could indicate cross-border transactions involving multiple countries. The highest amount in the list is $124,629.78, suggesting significant financial activity. Additionally, there are several outflows that do not match typical patterns, such as TXN0065674 and TXN0039617, indicating unusual behavior. These factors raise concerns about potential money laundering or terrorist financing activities.",
+    "narrative_unsupported": [
+      "124,629.78"
+    ]
+  },
+  {
+    "account": "ACC01926",
+    "typologies": [
+      "fan_in",
+      "fan_out",
+      "cycle",
+      "cross_border_exit"
+    ],
+    "raw_output": "[\n    {\n        \"text\": \"ACC01926 received 2 credits totalling Rs 300.00.\",\n        \"evidence\": [\"TXN0000001\", \"TXN0000002\"],\n        \"asserts\": {\"kind\": \"aggregate_in\", \"account\": \"ACC01926\", \"count\": 2, \"total\": 300.00}\n    },\n    {\n        \"text\": \"ACC01926 received 2 credits totalling Rs 300.00.\",\n        \"evidence\": [\"TXN0000003\"],\n        \"asserts\": {\"kind\": \"aggregate_in\", \"account\": \"ACC01926\", \"count\": 1, \"total\": 300.00}\n    }\n]",
+    "claims": [
+      {
+        "claim": {
+          "text": "ACC01926 received 2 credits totalling Rs 300.00.",
+          "evidence": [
+            "TXN0000001",
+            "TXN0000002"
+          ],
+          "asserts": {
+            "kind": "aggregate_in",
+            "account": "ACC01926",
+            "count": 2,
+            "total": 300.0
+          }
+        },
+        "verdict": "evidence does not involve the account"
+      },
+      {
+        "claim": {
+          "text": "ACC01926 received 2 credits totalling Rs 300.00.",
+          "evidence": [
+            "TXN0000003"
+          ],
+          "asserts": {
+            "kind": "aggregate_in",
+            "account": "ACC01926",
+            "count": 1,
+            "total": 300.0
+          }
+        },
+        "verdict": "evidence does not involve the account"
+      }
+    ],
+    "narrative": "The account with ACC01926 appears suspicious due to its high risk level (1.0) and multiple inflows into it, which could indicate unauthorized transactions or unusual activity. Specifically, there are several transactions that appear to be related to cross-border exits, such as TXN0016616 and TXN0020273, suggesting potential illicit financial activities involving multiple countries. The presence of these transactions in the same account also raises concerns about the integrity of the financial system and the possibility of money laundering or terrorist financing.",
+    "narrative_unsupported": []
+  },
+  {
+    "account": "ACC04879",
+    "typologies": [
+      "fan_out",
+      "cycle",
+      "cross_border_exit"
+    ],
+    "raw_output": "[\n    {\n        \"text\": \"ACC04879's transactions were associated with cross-border exits.\",\n        \"evidence\": [\"TXN0059003\", \"TXN0023154\", \"TXN0018401\", \"TXN0025620\"],\n        \"asserts\": {\"kind\": \"cross_border\", \"accounts\": [\"FX050\", \"FX001\"], \"amounts\": [65138.92, 326.39, 325.69, 326.39]}\n    },\n    {\n        \"text\": \"The amount of transactions was significantly higher than expected.\",\n        \"evidence\": [\"TXN0064907\", \"TXN0064908\", \"TXN0001633\", \"TXN0005880\", \"TXN0023154\", \"TXN0018401\", \"TXN0025620\"],\n        \"asserts\": {\"kind\": \"amount\", \"amount\": 1756535.42, \"currency\": \"INR\"}\n    },\n    {\n        \"text\": \"There were multiple transactions originating from the same source account.\",\n        \"evidence\": [\"TXN0064907\", \"TXN0064908\", \"TXN0001633\", \"TXN0005880\", \"TXN0023154\", \"TXN0018401\", \"TXN0025620\"],\n        \"asserts\": {\"kind\": \"source_account\", \"accounts\": [\"ACC04452\", \"ACC00498\", \"ACC01763\", \"ACC02790\", \"ACC02926\", \"ACC03070\"]}\n    }\n]",
+    "claims": [
+      {
+        "claim": {
+          "text": "ACC04879's transactions were associated with cross-border exits.",
+          "evidence": [
+            "TXN0059003",
+            "TXN0023154",
+            "TXN0018401",
+            "TXN0025620"
+          ],
+          "asserts": {
+            "kind": "cross_border",
+            "accounts": [
+              "FX050",
+              "FX001"
+            ],
+            "amounts": [
+              65138.92,
+              326.39,
+              325.69,
+              326.39
+            ]
+          }
+        },
+        "verdict": "unknown claim type"
+      },
+      {
+        "claim": {
+          "text": "The amount of transactions was significantly higher than expected.",
+          "evidence": [
+            "TXN0064907",
+            "TXN0064908",
+            "TXN0001633",
+            "TXN0005880",
+            "TXN0023154",
+            "TXN0018401",
+            "TXN0025620"
+          ],
+          "asserts": {
+            "kind": "amount",
+            "amount": 1756535.42,
+            "currency": "INR"
+          }
+        },
+        "verdict": "unknown claim type"
+      },
+      {
+        "claim": {
+          "text": "There were multiple transactions originating from the same source account.",
+          "evidence": [
+            "TXN0064907",
+            "TXN0064908",
+            "TXN0001633",
+            "TXN0005880",
+            "TXN0023154",
+            "TXN0018401",
+            "TXN0025620"
+          ],
+          "asserts": {
+            "kind": "source_account",
+            "accounts": [
+              "ACC04452",
+              "ACC00498",
+              "ACC01763",
+              "ACC02790",
+              "ACC02926",
+              "ACC03070"
+            ]
+          }
+        },
+        "verdict": "unknown claim type"
+      }
+    ],
+    "narrative": "The account with ACC04879 appears suspicious due to its high risk level (1.0) and multiple inflows into the same account on different days, which could indicate cross-border activity. The highest amount in the list is $175,653.42, suggesting significant financial transactions involving multiple accounts. Additionally, the presence of multiple outflows and the removal of two specific transactions ('TXN0064907' and 'TXN0064908') indicates potential counterparty manipulation or unusual behavior.",
+    "narrative_unsupported": [
+      "175,653.42"
+    ]
+  },
+  {
+    "account": "ACC03810",
+    "typologies": [
+      "fan_in"
+    ],
+    "raw_output": "[\n    {\n        \"text\": \"Accommodation expenses incurred in Acco City\",\n        \"evidence\": [\"TXN0065928\", \"TXN0065929\", \"TXN0065927\"],\n        \"asserts\": {}\n    },\n    {\n        \"text\": \"Income from foreign investments\",\n        \"evidence\": [\"TXN0014195\", \"TXN0042250\"],\n        \"asserts\": {}\n    },\n    {\n        \"text\": \"Travel expenses paid by ACC03810\",\n        \"evidence\": [\"TXN0065930\", \"TXN0013664\"],\n        \"asserts\": {}\n    }\n]",
+    "claims": [
+      {
+        "claim": {
+          "text": "Accommodation expenses incurred in Acco City",
+          "evidence": [
+            "TXN0065928",
+            "TXN0065929",
+            "TXN0065927"
+          ],
+          "asserts": {}
+        },
+        "verdict": "unknown claim type"
+      },
+      {
+        "claim": {
+          "text": "Income from foreign investments",
+          "evidence": [
+            "TXN0014195",
+            "TXN0042250"
+          ],
+          "asserts": {}
+        },
+        "verdict": "unknown claim type"
+      },
+      {
+        "claim": {
+          "text": "Travel expenses paid by ACC03810",
+          "evidence": [
+            "TXN0065930",
+            "TXN0013664"
+          ],
+          "asserts": {}
+        },
+        "verdict": "unknown claim type"
+      }
+    ],
+    "narrative": "The account with ACC03810 appears suspicious due to its high risk level (1.0) and multiple inflows and outflows that do not align with typical patterns for this model type. Specifically, transactions include NEFTs and IMPSs in TXN0065928, TXN0065929, TXN0065927, TXN0014195, TXN0042250, and TXN0004625, which could indicate cross-border activity",
+    "narrative_unsupported": []
+  },
+  {
+    "account": "ACC02930",
+    "typologies": [
+      "fan_out",
+      "cycle"
+    ],
+    "raw_output": "[\n    {\n        \"text\": \"ACC02930 received 1 credit totalling Rs 100.00.\",\n        \"evidence\": [\"TXN0065623\", \"TXN0065624\", \"TXN0009005\", \"TXN0020730\", \"TXN0048185\"],\n        \"asserts\": {\"kind\": \"aggregate_in\", \"account\": \"ACC02930\", \"count\": 5, \"total\": 100.00}\n    },\n    {\n        \"text\": \"ACC02930 transferred 1000 Euros to ACC02300.\",\n        \"evidence\": [\"TXN0050275\", \"TXN0054932\", \"TXN0012553\"],\n        \"asserts\": {\"kind\": \"aggregate_out\", \"account\": \"ACC02930\", \"count\": 3, \"total\": 1000.00}\n    },\n    {\n        \"text\": \"ACC02930 received 1000 Euros from ACC02506.\",\n        \"evidence\": [\"TXN0054932\", \"TXN0012553\"],\n        \"asserts\": {\"kind\": \"aggregate_in\", \"account\": \"ACC02930\", \"count\": 2, \"total\": 1000.00}\n    },\n    {\n        \"text\": \"ACC02930 transferred 1000 Euros from ACC02506.\",\n        \"evidence\": [\"TXN0012553\", \"TXN0015194\", \"TXN0048185\"],\n        \"asserts\": {\"kind\": \"aggregate_out\", \"account\": \"ACC02930\", \"count\": 3, \"total\": 1000.00}\n    }\n]",
+    "claims": [
+      {
+        "claim": {
+          "text": "ACC02930 received 1 credit totalling Rs 100.00.",
+          "evidence": [
+            "TXN0065623",
+            "TXN0065624",
+            "TXN0009005",
+            "TXN0020730",
+            "TXN0048185"
+          ],
+          "asserts": {
+            "kind": "aggregate_in",
+            "account": "ACC02930",
+            "count": 5,
+            "total": 100.0
+          }
+        },
+        "verdict": "evidence does not involve the account"
+      },
+      {
+        "claim": {
+          "text": "ACC02930 transferred 1000 Euros to ACC02300.",
+          "evidence": [
+            "TXN0050275",
+            "TXN0054932",
+            "TXN0012553"
+          ],
+          "asserts": {
+            "kind": "aggregate_out",
+            "account": "ACC02930",
+            "count": 3,
+            "total": 1000.0
+          }
+        },
+        "verdict": "evidence does not involve the account"
+      },
+      {
+        "claim": {
+          "text": "ACC02930 received 1000 Euros from ACC02506.",
+          "evidence": [
+            "TXN0054932",
+            "TXN0012553"
+          ],
+          "asserts": {
+            "kind": "aggregate_in",
+            "account": "ACC02930",
+            "count": 2,
+            "total": 1000.0
+          }
+        },
+        "verdict": "total mismatch"
+      },
+      {
+        "claim": {
+          "text": "ACC02930 transferred 1000 Euros from ACC02506.",
+          "evidence": [
+            "TXN0012553",
+            "TXN0015194",
+            "TXN0048185"
+          ],
+          "asserts": {
+            "kind": "aggregate_out",
+            "account": "ACC02930",
+            "count": 3,
+            "total": 1000.0
+          }
+        },
+        "verdict": "evidence does not involve the account"
+      }
+    ],
+    "narrative": "The account with ACC02930 appears suspicious due to its high risk level (1.0) and multiple inflows and outflows that do not align with typical patterns for this model type. Specifically, transactions include NEFTs from multiple sources, indicating potential cross-border activity. The presence of multiple inflows and outflows at different times suggests irregular behavior, which could be indicative of fraud or unusual financial activities. Additionally, the low amount of transactions in comparison to expected levels may suggest manipulation or misreporting of funds.",
+    "narrative_unsupported": []
+  }
+]
