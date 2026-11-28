@@ -72,6 +72,26 @@ python scripts/summarize.py
 - The checker catches 100% of *factual* errors because claims carry structured values. It does **not** judge *relevance*. In our example case it verified a true but weakly related overseas transfer. That is why analyst sign-off stays mandatory.
 - The drafter is currently a template. Swapping in an on-premise LLM and measuring its unsupported-claim rate is the next step.
 
+### Robustness
+
+`python scripts/adversarial.py` trains the graph-feature model on clean hard-mode data, then scores the same test accounts on ledgers where launderers adapt (attacks touch only laundering patterns). Mean ± std over 3 seeds; K = 40 (2% of test accounts).
+
+| Attack | PR-AUC | Change | R-precision* | Precision@K | Recall@K |
+|---|---|---|---|---|---|
+| None | 0.930 ± 0.005 | | 0.862 | 1.00 | 0.151 |
+| Structuring (split into 3-8 transfers) | 0.896 ± 0.014 | -3.7% | 0.820 | 1.00 | 0.151 |
+| Extra hops (2-3 more mules) | 0.914 ± 0.015 | -1.7% | 0.830 | 1.00 | 0.127† |
+| Timing jitter (hold 1-5 days) | 0.929 ± 0.005 | -0.1% | 0.860 | 1.00 | 0.151 |
+| Mimicry (normal-looking extra activity) | 0.908 ± 0.030 | -2.4% | 0.826 | 1.00 | 0.151 |
+| All combined | 0.874 ± 0.046 | **-6.0%** | 0.782 (-9.3%) | 1.00 | 0.127† |
+
+\* Precision in the top N, where N = number of test mules; uncapped, unlike recall@40.
+† Recall@40 can be at most 40 / number of mules. Extra hops add mules, so this drop mostly reflects a larger denominator, not missed alerts. The top-40 alerts stay 100% correct under every attack.
+
+**Defence tried: attack-augmented training** (add training rows from a separately generated ledger with all attacks). Combined-attack PR-AUC rises from 0.874 to 0.996, and structuring from 0.896 to 0.926. Clean data is unchanged (0.932). It does **not** help against extra hops (0.913). Treat the large gains with caution: the defence was trained on the same attack generator it is tested on, and mimicry leaves a synthetic signature (extra activity on mule accounts) that is easy to learn. A real adversary using a new tactic would not be caught this easily.
+
+![robustness](results/fig/adversarial.png)
+
 ![money trail](results/fig/case_graph.png)
 
 ## How we will measure it
