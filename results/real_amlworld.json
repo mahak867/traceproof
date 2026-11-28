@@ -1,0 +1,36 @@
+{
+  "dataset": "IBM AMLworld HI-Small",
+  "transactions": 5078345,
+  "laundering": 5177,
+  "laundering_rate": 0.102,
+  "accounts": 515088,
+  "split": "temporal 60/20/20",
+  "test_laundering": 1797,
+  "results": [
+    {
+      "model": "GBM, transaction features only",
+      "n_features": 10,
+      "minority_f1": 15.94,
+      "precision": 12.68,
+      "recall": 21.48,
+      "pr_auc": 0.0824
+    },
+    {
+      "model": "GBM, + account features",
+      "n_features": 32,
+      "minority_f1": 42.44,
+      "precision": 61.97,
+      "recall": 32.28,
+      "pr_auc": 0.2922
+    },
+    {
+      "model": "GBM, + account + neighbour aggregation (ours)",
+      "n_features": 54,
+      "minority_f1": 45.44,
+      "precision": 71.62,
+      "recall": 33.28,
+      "pr_auc": 0.3236
+    }
+  ],
+  "runtime_s": 158
+}

@@ -1,0 +1,52 @@
+{
+  "dataset": "Elliptic (real Bitcoin transactions)",
+  "nodes": 203769,
+  "edges": 234355,
+  "labelled_train": 29894,
+  "labelled_test": 16670,
+  "illicit_test": 1083,
+  "split": "temporal: train ts 1-34, test ts 35-49",
+  "results": [
+    {
+      "model": "RandomForest, local features",
+      "n_features": 93,
+      "illicit_f1": 0.77,
+      "precision": 0.836,
+      "recall": 0.713,
+      "pr_auc": 0.77
+    },
+    {
+      "model": "RandomForest, all features",
+      "n_features": 165,
+      "illicit_f1": 0.805,
+      "precision": 0.905,
+      "recall": 0.724,
+      "pr_auc": 0.783
+    },
+    {
+      "model": "GBM, local features",
+      "n_features": 93,
+      "illicit_f1": 0.76,
+      "precision": 0.817,
+      "recall": 0.711,
+      "pr_auc": 0.783
+    },
+    {
+      "model": "GBM, local + neighbour aggregation (ours)",
+      "n_features": 281,
+      "illicit_f1": 0.789,
+      "precision": 0.865,
+      "recall": 0.726,
+      "pr_auc": 0.799
+    },
+    {
+      "model": "GBM, all + neighbour aggregation (ours)",
+      "n_features": 353,
+      "illicit_f1": 0.814,
+      "precision": 0.933,
+      "recall": 0.721,
+      "pr_auc": 0.805
+    }
+  ],
+  "runtime_s": 34
+}
