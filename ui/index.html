@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceProof Investigator</title>
+<link rel="stylesheet" href="/ui/style.css">
+<!-- Local vendored copy first (works offline); pinned cdnjs fallback. -->
+<script src="/ui/cytoscape.min.js"></script>
+<script>window.cytoscape || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"><\/script>')</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">TP</span><div><b>TraceProof</b><small>Evidence-verified AML investigation</small></div></div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="investigate">Investigate</button>
+    <button class="tab" data-tab="replay">Regulator replay</button>
+  </nav>
+  <div class="topright">
+    <span id="chainBadge" class="badge">chain ...</span>
+    <span id="aiBadge" class="badge ok">AI drafting ON</span>
+    <button id="killBtn" class="btn danger small">Kill switch</button>
+  </div>
+</header>
+
+<main id="investigate" class="view active">
+  <aside class="queue">
+    <div class="paneh">Alert queue <span id="qcount" class="muted"></span></div>
+    <ul id="alerts"></ul>
+    <div class="foot muted" id="dataset">Synthetic data only</div>
+  </aside>
+
+  <section class="centre">
+    <div class="casebar">
+      <div><div class="muted xs">Alert account</div><div id="cAcc" class="big">-</div></div>
+      <div><div class="muted xs">Model risk</div><div class="big"><span id="cRisk">-</span><span id="cRiskNow" class="riskNow"></span></div></div>
+      <div class="grow"><div class="muted xs">Typologies</div><div id="cTags"></div></div>
+      <div class="freeze"><div class="muted xs">Freeze window</div><div id="cFreeze" class="big mono">-</div><div id="cFreezeSub" class="xs muted"></div></div>
+    </div>
+    <div id="cy"></div>
+    <div class="legend">
+      <span><i class="dot alert"></i>Alert account</span>
+      <span><i class="dot fx"></i>Overseas</span>
+      <span><i class="ln red"></i>Counterfactual transfer</span>
+      <span><i class="ln exit"></i>Cross-border exit</span>
+      <span><i class="ln gone"></i>Removed</span>
+      <span class="muted">Click a transfer to remove it and rescore</span>
+    </div>
+    <div id="cfLine" class="cfline"></div>
+  </section>
+
+  <aside class="str">
+    <div class="paneh">STR draft <span id="strMeta" class="muted"></span></div>
+    <div id="claims"></div>
+    <div class="actions">
+      <div id="caseStatus" class="xs muted"></div>
+      <div class="row">
+        <button id="approveBtn" class="btn primary">Approve &amp; file</button>
+        <button id="rejectBtn" class="btn">Reject</button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<main id="replay" class="view">
+  <div class="replaywrap">
+    <div class="replayhead">
+      <div><b>Regulator replay</b> <span class="muted">every AI output and human decision, hash-chained</span></div>
+      <div class="row">
+        <select id="replayCase"><option value="">All events</option></select>
+        <span id="chainBig" class="badge big"></span>
+        <button id="tamperBtn" class="btn small">Simulate tampering</button>
+      </div>
+    </div>
+    <div id="tamperOut" class="xs"></div>
+    <div id="recheck"></div>
+    <table class="chain"><thead><tr><th>#</th><th>Time (UTC)</th><th>Event</th><th>Actor</th><th>Case</th><th>Details</th><th>Hash</th></tr></thead>
+      <tbody id="chainRows"></tbody></table>
+  </div>
+</main>
+<div id="toast"></div>
+<script src="/ui/app.js"></script>
+</body>
+</html>

@@ -74,6 +74,25 @@ python scripts/summarize.py
 
 ![money trail](results/fig/case_graph.png)
 
+## Run the demo
+
+```bash
+pip install -r requirements.txt
+python -m uvicorn api.main:app --port 8000     # open http://localhost:8000
+# or: docker compose up --build
+```
+
+First start builds the synthetic ledger and model (seed 1, hard mode, a few seconds) and caches it in `data/`, so later starts are instant and work fully offline (Cytoscape.js is vendored in `ui/`).
+
+- **Left:** top-40 alert queue. **Centre:** money-trail graph (alert account in orange, counterfactual transfers in red, cross-border exits in purple). Click any transfer to remove it and see the risk rescored live; click again to restore.
+- **Right:** STR draft. Every claim is green (verified against the ledger) or red (rejected, with the reason). Claims are editable inline: change an amount, date, party or count and press Enter to see the checker judge it live. Approval is blocked while any claim is red.
+- **Kill switch** (top right) disables AI drafting instantly; investigation stays available.
+- **Regulator replay** tab: every AI output and human decision in a SHA-256 hash-chained audit log (`traceproof/audit.py`), the chain-valid indicator, the final claims re-checked against the ledger, and a "simulate tampering" button that edits a copy of the log to show the chain breaking.
+
+API docs: http://localhost:8000/docs. Tests: `pytest -q`. Screenshots: `python scripts/demo_screenshots.py` (writes `results/fig/demo_*.png`). Post-quantum (ML-DSA) signing of audit entries switches on automatically if `liboqs-python` is installed; it is not required.
+
+![demo](results/fig/demo_1_overview.png)
+
 ## How we will measure it
 
 | Metric | Target |
@@ -105,8 +124,8 @@ Python · PyTorch Geometric · FastAPI · open-weights LLM on-site (Qwen / Llama
 - [x] Explainer and counterfactual engine (v1)
 - [x] Evidence-constrained STR generator (template) and claim checker
 - [ ] Replace the template with an on-premise LLM and measure its unsupported-claim rate
-- [ ] Analyst dashboard and regulator replay view
-- [ ] Hash-chained audit log and kill switch
+- [x] Analyst dashboard and regulator replay view
+- [x] Hash-chained audit log and kill switch
 - [ ] STR-Bench India v1 release
 - [ ] Practitioner validation interviews
 - [ ] IFSCA FinTech sandbox application and bank pilot
