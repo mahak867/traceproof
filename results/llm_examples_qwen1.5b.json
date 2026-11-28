@@ -1,0 +1,386 @@
+[
+  {
+    "account": "ACC01167",
+    "typologies": [
+      "fan_out",
+      "cycle",
+      "cross_border_exit"
+    ],
+    "raw_output": "[\n    {\n        \"text\": \"Fan-out activity identified within ACC01167.\",\n        \"evidence\": [\"TXN0065121\", \"TXN0023462\", \"TXN0053326\"],\n        \"asserts\": {\n            \"kind\": \"typology\",\n            \"tags\": [\n                \"fan_out\"\n            ]\n        }\n    },\n    {\n        \"text\": \"Cycle transactions observed between ACC01167 and other accounts.\",\n        \"evidence\": [\"TXN0065121\", \"TXN0065122\", \"TXN0061330\", \"TXN0043882\", \"TXN0010354\", \"TXN0046669\", \"TXN0016376\", \"TXN0011722\"],\n        \"asserts\": {\n            \"kind\": \"typology\",\n            \"tags\": [\n                \"cycle\"\n            ]\n        }\n    },\n    {\n        \"text\": \"Cross-border exit activities detected through TXN0011722.\",\n        \"evidence\": [\"TXN0011722\"],\n        \"asserts\": {\n            \"kind\": \"typology\",\n            \"tags\": [\n                \"cross_border_exit\"\n            ]\n        }\n    },\n    {\n        \"text\": \"Account inflows totaling Rs 300.00 occurred on multiple occasions.\",\n        \"evidence\": [\"TXN0065121\", \"TXN0023462\", \"TXN0053326\"],\n        \"asserts\": {\n            \"kind\": \"aggregate_in\",\n            \"account\": \"ACC01167\",\n            \"count\": 3,\n            \"total\": 300.00\n        }\n    }\n]",
+    "claims": [
+      {
+        "claim": {
+          "text": "Fan-out activity identified within ACC01167.",
+          "evidence": [
+            "TXN0065121",
+            "TXN0023462",
+            "TXN0053326"
+          ],
+          "asserts": {
+            "kind": "typology",
+            "tags": [
+              "fan_out"
+            ]
+          }
+        },
+        "verdict": "verified"
+      },
+      {
+        "claim": {
+          "text": "Cycle transactions observed between ACC01167 and other accounts.",
+          "evidence": [
+            "TXN0065121",
+            "TXN0065122",
+            "TXN0061330",
+            "TXN0043882",
+            "TXN0010354",
+            "TXN0046669",
+            "TXN0016376",
+            "TXN0011722"
+          ],
+          "asserts": {
+            "kind": "typology",
+            "tags": [
+              "cycle"
+            ]
+          }
+        },
+        "verdict": "verified"
+      },
+      {
+        "claim": {
+          "text": "Cross-border exit activities detected through TXN0011722.",
+          "evidence": [
+            "TXN0011722"
+          ],
+          "asserts": {
+            "kind": "typology",
+            "tags": [
+              "cross_border_exit"
+            ]
+          }
+        },
+        "verdict": "verified"
+      },
+      {
+        "claim": {
+          "text": "Account inflows totaling Rs 300.00 occurred on multiple occasions.",
+          "evidence": [
+            "TXN0065121",
+            "TXN0023462",
+            "TXN0053326"
+          ],
+          "asserts": {
+            "kind": "aggregate_in",
+            "account": "ACC01167",
+            "count": 3,
+            "total": 300.0
+          }
+        },
+        "verdict": "total mismatch"
+      }
+    ],
+    "narrative": "The alert indicates that the account ACC01167 has been involved in multiple transactions with high inflow and outflow volumes, including large sums such as $2,938,364.12 (TXN0065121) and $289,357.60 (TXN0065122). These transactions have crossed borders through SWIFT transfers ($TXN0011722), further highlighting potential money laundering activities. The pattern of cross-border exits suggests illicit financial flows, which is flagged",
+    "narrative_unsupported": [
+      "289,357.60"
+    ]
+  },
+  {
+    "account": "ACC00480",
+    "typologies": [
+      "fan_in",
+      "cycle"
+    ],
+    "raw_output": "[\n    {\n        \"text\": \"Account ACC00480 has been involved in multiple transactions.\",\n        \"evidence\": [\"TXN0065674\", \"TXN0038568\", \"TXN0038297\", \"TXN0045073\", \"TXN0012998\", \"TXN0021633\"],\n        \"asserts\": {\n            \"kind\": \"aggregate_in\",\n            \"account\": \"ACC00480\",\n            \"count\": 6,\n            \"total\": 1676517.62,\n            \"ts\": \"2026-11-19 18:58:00\"\n        }\n    },\n    {\n        \"text\": \"The account has shown signs of being used as part of a fan-in pattern.\",\n        \"evidence\": [\"TXN0065674\", \"TXN0038568\", \"TXN0038297\", \"TXN0045073\", \"TXN0012998\", \"TXN0021633\"],\n        \"asserts\": {\n            \"kind\": \"typology\",\n            \"tags\": [\n                \"fan_in\"\n            ]\n        }\n    },\n    {\n        \"text\": \"There have been several cross-border transfers involving this account.\",\n        \"evidence\": [],\n        \"asserts\": {\n            \"kind\": \"counterfactual\",\n            \"base\": 1.0,\n            \"after\": 0.476\n        }\n    },\n    {\n        \"text\": \"The account has been involved in both inflows and outflows.\",\n        \"evidence\": [\"TXN0065674\", \"TXN0038568\", \"TXN0038297\", \"TXN0045073\", \"TXN0012998\", \"TXN0021633\"],\n        \"asserts\": {\n            \"kind\": \"aggregate_out\",\n            \"account\": \"ACC00480\",\n            \"count\": 6,\n            \"total\": 1676517.62,\n            \"ts\": \"2026-11-19 18:58:",
+    "claims": [
+      {
+        "claim": {
+          "text": "Account ACC00480 has been involved in multiple transactions.",
+          "evidence": [
+            "TXN0065674",
+            "TXN0038568",
+            "TXN0038297",
+            "TXN0045073",
+            "TXN0012998",
+            "TXN0021633"
+          ],
+          "asserts": {
+            "kind": "aggregate_in",
+            "account": "ACC00480",
+            "count": 6,
+            "total": 1676517.62,
+            "ts": "2026-11-19 18:58:00"
+          }
+        },
+        "verdict": "total mismatch"
+      },
+      {
+        "claim": {
+          "text": "The account has shown signs of being used as part of a fan-in pattern.",
+          "evidence": [
+            "TXN0065674",
+            "TXN0038568",
+            "TXN0038297",
+            "TXN0045073",
+            "TXN0012998",
+            "TXN0021633"
+          ],
+          "asserts": {
+            "kind": "typology",
+            "tags": [
+              "fan_in"
+            ]
+          }
+        },
+        "verdict": "verified"
+      },
+      {
+        "claim": {
+          "text": "There have been several cross-border transfers involving this account.",
+          "evidence": [],
+          "asserts": {
+            "kind": "counterfactual",
+            "base": 1.0,
+            "after": 0.476
+          }
+        },
+        "verdict": "no evidence cited"
+      }
+    ],
+    "narrative": "The alert indicates that the account ACC00480 has been involved in multiple transactions with high inflow and outflow volumes, including large sums such as $124,631.03 (TXN0065674) and $124,629.79 (TXN0065670). These transactions suggest potential money laundering activities through cross-border transfers and frequent use of different payment methods like NEFT, UPI, and IMPS. The presence of these types of transactions without apparent counterfactuals further",
+    "narrative_unsupported": [
+      "124,631.03",
+      "124,629.79"
+    ]
+  },
+  {
+    "account": "ACC01926",
+    "typologies": [
+      "fan_in",
+      "fan_out",
+      "cycle",
+      "cross_border_exit"
+    ],
+    "raw_output": "[\n    {\n        \"text\": \"Account ACC01926 has been involved in multiple transactions.\",\n        \"evidence\": [\"TXN0065321\", \"TXN0029815\", \"TXN0013627\", \"TXN0029262\", \"TXN0000717\", \"TXN0020273\"],\n        \"asserts\": {\n            \"kind\": \"aggregate_in\",\n            \"account\": \"ACC01926\",\n            \"count\": 6,\n            \"total\": 300771.45\n        }\n    },\n    {\n        \"text\": \"The account has shown activity across various types of transactions.\",\n        \"evidence\": [],\n        \"asserts\": {\n            \"kind\": \"typology\",\n            \"tags\": [\n                \"fan_in\",\n                \"fan_out\",\n                \"cycle\",\n                \"cross_border_exit\"\n            ]\n        }\n    },\n    {\n        \"text\": \"There have been cross-border transfers involving this account.\",\n        \"evidence\": [\"TXN0016616\"],\n        \"asserts\": {\n            \"kind\": \"counterfactual\",\n            \"base\": 1.0,\n            \"after\": 0.001\n        }\n    },\n    {\n        \"text\": \"Account ACC01926 has received funds through NEFT channels.\",\n        \"evidence\": [\"TXN0065321\", \"TXN0029815\", \"TXN0013627\", \"TXN0029262\", \"TXN0000717\"],\n        \"asserts\": {\n            \"kind\": \"aggregate_in\",\n            \"account\": \"ACC01926\",\n            \"count\": 5,\n            \"total\": 300771.45\n        }\n    }\n]",
+    "claims": [
+      {
+        "claim": {
+          "text": "Account ACC01926 has been involved in multiple transactions.",
+          "evidence": [
+            "TXN0065321",
+            "TXN0029815",
+            "TXN0013627",
+            "TXN0029262",
+            "TXN0000717",
+            "TXN0020273"
+          ],
+          "asserts": {
+            "kind": "aggregate_in",
+            "account": "ACC01926",
+            "count": 6,
+            "total": 300771.45
+          }
+        },
+        "verdict": "total mismatch"
+      },
+      {
+        "claim": {
+          "text": "The account has shown activity across various types of transactions.",
+          "evidence": [],
+          "asserts": {
+            "kind": "typology",
+            "tags": [
+              "fan_in",
+              "fan_out",
+              "cycle",
+              "cross_border_exit"
+            ]
+          }
+        },
+        "verdict": "no evidence cited"
+      },
+      {
+        "claim": {
+          "text": "There have been cross-border transfers involving this account.",
+          "evidence": [
+            "TXN0016616"
+          ],
+          "asserts": {
+            "kind": "counterfactual",
+            "base": 1.0,
+            "after": 0.001
+          }
+        },
+        "verdict": "counterfactual mismatch"
+      },
+      {
+        "claim": {
+          "text": "Account ACC01926 has received funds through NEFT channels.",
+          "evidence": [
+            "TXN0065321",
+            "TXN0029815",
+            "TXN0013627",
+            "TXN0029262",
+            "TXN0000717"
+          ],
+          "asserts": {
+            "kind": "aggregate_in",
+            "account": "ACC01926",
+            "count": 5,
+            "total": 300771.45
+          }
+        },
+        "verdict": "total mismatch"
+      }
+    ],
+    "narrative": "The alert indicates that the account ACC01926 has been involved in multiple transactions with high inflow and outflow volumes, including large sums such as $290,077.14 and $289,514.23, which could be indicative of money laundering or terrorist financing activities. The presence of cross-border exits and counterfactual removals further supports the suspicion, suggesting potential illicit activity. Key transactions include TXN0065321 ($290,077.14) and TXN006",
+    "narrative_unsupported": [
+      "290,077.14",
+      "289,514.23",
+      "290,077.14"
+    ]
+  },
+  {
+    "account": "ACC04879",
+    "typologies": [
+      "fan_out",
+      "cycle",
+      "cross_border_exit"
+    ],
+    "raw_output": "[\n    {\n        \"text\": \"The fan-out typology has been identified in transactions involving ACC04879.\",\n        \"evidence\": [\"TXN0064907\", \"TXN0054529\", \"TXN0001633\"],\n        \"asserts\": {\n            \"kind\": \"typology\",\n            \"tags\": [\n                \"fan_out\"\n            ]\n        }\n    },\n    {\n        \"text\": \"There have been multiple cross-border exits from ACC04879.\",\n        \"evidence\": [\"TXN0059003\"],\n        \"asserts\": {\n            \"kind\": \"counterfactual\",\n            \"base\": 1.0,\n            \"after\": 0.0\n        }\n    },\n    {\n        \"text\": \"The cycle typology is evident in the inflows and outflows of funds through ACC04879.\",\n        \"evidence\": [\"TXN0064907\", \"TXN0054529\", \"TXN0001633\"],\n        \"asserts\": {\n            \"kind\": \"typology\",\n            \"tags\": [\n                \"cycle\"\n            ]\n        }\n    },\n    {\n        \"text\": \"The amount TXN0064908 represents a significant portion of the total inflow into ACC04879.\",\n        \"evidence\": [\"TXN0064908\"],\n        \"asserts\": {\n            \"kind\": \"aggregate_in\",\n            \"account\": \"ACC04879\",\n            \"count\": 1,\n            \"total\": 1671957.49\n        }\n    }\n]",
+    "claims": [
+      {
+        "claim": {
+          "text": "The fan-out typology has been identified in transactions involving ACC04879.",
+          "evidence": [
+            "TXN0064907",
+            "TXN0054529",
+            "TXN0001633"
+          ],
+          "asserts": {
+            "kind": "typology",
+            "tags": [
+              "fan_out"
+            ]
+          }
+        },
+        "verdict": "verified"
+      },
+      {
+        "claim": {
+          "text": "There have been multiple cross-border exits from ACC04879.",
+          "evidence": [
+            "TXN0059003"
+          ],
+          "asserts": {
+            "kind": "counterfactual",
+            "base": 1.0,
+            "after": 0.0
+          }
+        },
+        "verdict": "counterfactual mismatch"
+      },
+      {
+        "claim": {
+          "text": "The cycle typology is evident in the inflows and outflows of funds through ACC04879.",
+          "evidence": [
+            "TXN0064907",
+            "TXN0054529",
+            "TXN0001633"
+          ],
+          "asserts": {
+            "kind": "typology",
+            "tags": [
+              "cycle"
+            ]
+          }
+        },
+        "verdict": "verified"
+      },
+      {
+        "claim": {
+          "text": "The amount TXN0064908 represents a significant portion of the total inflow into ACC04879.",
+          "evidence": [
+            "TXN0064908"
+          ],
+          "asserts": {
+            "kind": "aggregate_in",
+            "account": "ACC04879",
+            "count": 1,
+            "total": 1671957.49
+          }
+        },
+        "verdict": "evidence does not involve the account"
+      }
+    ],
+    "narrative": "The alert indicates that the account ACC04879 has been involved in multiple transactions with high volumes of money flowing out and into various destinations, including cross-border exits. The inflows include $17,565.36 through IMPS, $17,779.64 through UPI, and $879.05 through UPI. Outflows involve $167,195.74 through UPI, $5,510.55 through UPI, $4,245.50 through",
+    "narrative_unsupported": [
+      "17,565.36",
+      "167,195.74"
+    ]
+  },
+  {
+    "account": "ACC03810",
+    "typologies": [
+      "fan_in"
+    ],
+    "raw_output": "[\n    {\n        \"text\": \"Account ACC03810 has been involved in multiple transactions totaling $867,286.18.\",\n        \"evidence\": [\"TXN0065928\", \"TXN0065929\", \"TXN0065927\", \"TXN0014195\", \"TXN0042250\", \"TXN0004625\"],\n        \"asserts\": {\n            \"kind\": \"aggregate_in\",\n            \"account\": \"ACC03810\",\n            \"count\": 6,\n            \"total\": 867286.18\n        }\n    },\n    {\n        \"text\": \"The inflow of funds into Account ACC03810 includes transactions through NEFT and IMPS channels.\",\n        \"evidence\": [\"TXN0065928\", \"TXN0065929\", \"TXN0065927\", \"TXN0014195\", \"TXN0042250\", \"TXN0004625\"],\n        \"asserts\": {\n            \"kind\": \"typology\",\n            \"tags\": [\n                \"NEFT\",\n                \"IMPS\"\n            ]\n        }\n    },\n    {\n        \"text\": \"Account ACC03810 has seen significant cross-border transfers totaling $254,805.68.\",\n        \"evidence\": [],\n        \"asserts\": {\n            \"kind\": \"counterfactual\",\n            \"base\": 867286.18,\n            \"after\": 254805.68\n        }\n    },\n    {\n        \"text\": \"Account ACC03810 has been used for both inflows and outflows totaling $867,286.18.\",\n        \"evidence\": [\"TXN0065928\", \"TXN0065929\", \"TXN0065927\", \"TXN0014195\", \"TXN0042250\", \"TXN0004625\"],\n        \"asserts\": {\n            \"kind\": \"aggregate_out\",\n            \"account\": \"ACC03810\",\n            \"count\": ",
+    "claims": [
+      {
+        "claim": {
+          "text": "Account ACC03810 has been involved in multiple transactions totaling $867,286.18.",
+          "evidence": [
+            "TXN0065928",
+            "TXN0065929",
+            "TXN0065927",
+            "TXN0014195",
+            "TXN0042250",
+            "TXN0004625"
+          ],
+          "asserts": {
+            "kind": "aggregate_in",
+            "account": "ACC03810",
+            "count": 6,
+            "total": 867286.18
+          }
+        },
+        "verdict": "total mismatch"
+      },
+      {
+        "claim": {
+          "text": "The inflow of funds into Account ACC03810 includes transactions through NEFT and IMPS channels.",
+          "evidence": [
+            "TXN0065928",
+            "TXN0065929",
+            "TXN0065927",
+            "TXN0014195",
+            "TXN0042250",
+            "TXN0004625"
+          ],
+          "asserts": {
+            "kind": "typology",
+            "tags": [
+              "NEFT",
+              "IMPS"
+            ]
+          }
+        },
+        "verdict": "pattern not detected"
+      },
+      {
+        "claim": {
+          "text": "Account ACC03810 has seen significant cross-border transfers totaling $254,805.68.",
+          "evidence": [],
+          "asserts": {
+            "kind": "counterfactual",
+            "base": 867286.18,
+            "after": 254805.68
+          }
+        },
+        "verdict": "no evidence cited"
+      }
+    ],
+    "narrative": "The alert indicates that there is a high-risk pattern of inflows into account ACC03810 with large sums ($867,286.18) through NEFT and IMPS channels, followed by outflows primarily via UPI transfers totaling $2,548,056.80. This suggests money laundering activity as these transactions do not align with typical business operations and involve significant cross-border movements without apparent justification. The presence of multiple similar transactions (e.g., TXN0065928, TXN00659",
+    "narrative_unsupported": []
+  }
+]

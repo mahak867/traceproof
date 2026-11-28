@@ -1,0 +1,40 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "device": "cpu",
+  "decoding": "greedy",
+  "seed": 1,
+  "mode": "hard",
+  "alerts": 5,
+  "structured_claims": {
+    "generated_incl_malformed": 20,
+    "malformed_json": 2,
+    "parsed": 18,
+    "verified": 6,
+    "pct_verified_of_generated": 30.0,
+    "unsupported_rate_before_checker_pct": 70.0,
+    "unsupported_rate_after_checker_pct": 0.0,
+    "rejection_reasons": {
+      "total mismatch": 5,
+      "no evidence cited": 3,
+      "counterfactual mismatch": 2,
+      "evidence does not involve the account": 1,
+      "pattern not detected": 1
+    },
+    "by_kind": {
+      "typology": "6/8",
+      "aggregate_in": "0/6",
+      "counterfactual": "0/4"
+    },
+    "verified_claim_text_mentions": 5,
+    "verified_claim_text_unsupported_mentions": 0,
+    "verified_claim_text_unsupported_pct": 0.0
+  },
+  "free_text_narrative": {
+    "id_amount_date_mentions": 27,
+    "unsupported_mentions": 8,
+    "unsupported_rate_pct": 29.6,
+    "note": "raw narrative is not checkable by the checker; after-checker the report keeps only verified claims, whose free text is scored above (verified_claim_text_*)"
+  },
+  "seconds_per_alert_median": 109.9,
+  "runtime_s": 570.5
+}
