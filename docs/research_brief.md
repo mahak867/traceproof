@@ -1,0 +1,100 @@
+# TraceProof Research Brief (prepared 28 Nov 2026)
+
+Every fact has a URL. **[UNVERIFIED]** means only secondary sources were found, or the primary text could not be read. Note: fiuindia.gov.in and fatf-gafi.org could not be reached from the research environment, so FIU-IND and FATF primary PDFs were seen only as search snippets. Check them by hand before the finale.
+
+---
+
+## 0. Corrections to make in our materials
+
+| We currently say | Correct statement | Source |
+|---|---|---|
+| "STR within 7 days of concluding suspicion" | Rule 8(2), PML (Maintenance of Records) Rules 2005: **within seven *working* days** of the Principal Officer being *satisfied* that the transaction is suspicious (as substituted by GSR 576(E), 27.8.2013). Older RBI circulars say "7 days". | https://future.indiankanoon.org/doc/133464013/ ; https://fiuindia.gov.in/pdfs/downloads/Brochures%20on%20FIU.pdf ; https://rbi.org.in/scripts/BS_CircularIndexDisplay.aspx?Id=2782 |
+| "24.67 lakh mule accounts" (stated as current) | 24.67 lakh is an **earlier cumulative** count of *Layer-1* mule accounts shared through the I4C Suspect Registry. A later figure is **27.37 lakh as of 31 Jan 2026**. Quote the newer number with its date and the "Layer-1" qualifier. | https://theprint.in/india/special-i4c-registry-led-to-blocking-of-rs-8031-cr-cyber-fraud-funds-govt/2802007 ; [27.37 lakh: search snippet, find primary PIB/Lok Sabha answer] |
+| "~1,500 urban cooperative banks" | **1,457 UCBs at end-March 2025** (RBI); Tier 1: 838, Tier 2: 535, Tier 3: 78, Tier 4: 6 | https://rbi.org.in/scripts/PublicationsView.aspx?id=23640 ; https://www.business-standard.com/industry/banking/ucbs-decline-to-1457-in-fy25-125122901022_1.html ; https://www.rbi.org.in/SCRIPTS/PublicationsView.aspx?id=23686 |
+| Rs 22,495 cr presented as a *rising* loss | Correct for 2025, but it is **slightly lower than 2024 (Rs 22,845 cr)**. Complaints rose to 28.15 lakh (+24%). Frame it as "complaints up 24%, losses still ~Rs 22.5k cr". GKToday gives a narrower Rs 19,813 cr figure. | https://theprint.in/india/cybercrime-saw-24-spike-in-2025-indians-lost-rs-22495-crore-mainly-in-investment-scams/2859930 ; https://www.freepressjournal.in/mumbai/over-24-lakh-cyber-complaints-22495-crore-fraud-reported-in-2025 ; https://www.gktoday.in/why-indias-cyber-fraud-losses-are-surging-and-what-the-data-reveals-about-the-new-crime-economy |
+| MuleHunter.AI deployment count | Latest press figure: **"over 26 banks" (May 2026)**. Earlier: 2 PSBs at launch (Dec 2024), with 15+ more implementing as of Aug 2025. No official RBI total was found. | https://www.businesstoday.in/technology/story/indian-govt-rbi-innovation-signs-ai-pact-to-tackle-financial-frauds-531090-2026-05-12 ; https://www.business-standard.com/industry/banking/15-more-banks-to-adopt-rbi-s-mulehunter-fraud-detection-tool-by-october-125080101845_1.html ; https://www.business-standard.com/finance/news/rbi-innovation-hub-develops-mulehunter-ai-to-combat-mule-account-frauds-124120601042_1.html |
+| "90-95% false positives" stated as fact | This figure is widely repeated, but we found **no primary study**. The best secondary source attributes ">90% at most banks" to McKinsey. Say "industry estimates of 90%+". | https://www.fluxforce.ai/blog/sar-filing-the-hidden-bottleneck-killing-your-compliance-teams-productivity ; https://agentfactory.panaversity.org/docs/Business-Domain-Agent-Workflows/banking-domain-agents/aml-tm-ml-sar [UNVERIFIED primary] |
+| (if claimed) "IFSCA sandbox open to students" | The **FinTech Sandbox Framework of 16 Mar 2026** replaces the 2020 sandbox and the 2022 FinTech Entity framework. It lists startups, companies, LLPs, regulated entities, research institutions and foreign FinTechs as eligible applicants. **Individual students are not listed**, so a team would need to incorporate (or partner with a research institution such as IITGN). | https://www.taxmann.com/post/blog/ifsca-revises-fintech-sandbox-framework-for-ifscs/ ; https://www.caalley.com/ifsc26/IFSCA_FinTech_Sandbox_Framework_20260316.pdf ; https://teamleaseregtech.com/updates/article/56749/ifsca-fintech-sandbox-framework-2026-faqs-clarify-sandbox-structure-and-application-process/ |
+
+---
+
+## 1. FIU-IND STR: structure, timeline, quality
+
+**Structure (FINnet 2.0 / FINGate 2.0)**
+- FINnet 2.0 has three parts: FINGate (collects reports from reporting entities), FINCore (analytics, risk scores for individuals, businesses, reports and networks) and FINex (dissemination to agencies). It applies **NLP/text mining to the free-text "grounds of suspicion"**. https://yourstory.com/2024/05/indias-fiu-launches-ai-infused-system-to-combat-money-laundering-terrorism-financing ; https://www.freepressjournal.in/amp/business/financial-intelligence-unit-upgrades-suspicious-transaction-analysis-with-ai-and-machine-learning-to-combat-money-laundering
+  - *Implication:* FIU-IND machine-reads our narrative. Structured, evidence-linked GoS text is therefore useful downstream.
+- The reporting formats include a standard **Grounds of Suspicion (GS1) section**. The VASP manual (v1.0, effective 13-Jun-2023) splits it into KYC, transactions, account details, fund flow, tagging (red-flag indicators) and **narration**. The STR also carries reporting-entity, person/entity, account and transaction records. https://fiuindia.gov.in/pdfs/quicklinks/User_Manual_VASP.pdf ; https://fiuindia.gov.in/pdfs/quicklinks/Reporting_Format.pdf ; https://fiuindia.gov.in/pdfs/quicklinks/User_Manual_FINGate_Reports.pdf [field list for banks UNVERIFIED: PDFs could not be fetched]. Oracle's India STR guide also describes the structure: https://docs.oracle.com/cd/E91259_01/html/crr_in_str_online_help/About_Indian_STR.htm
+- STRs are filed **electronically only** through FINGate. https://carajput.com/learn/compliance-reporting-methods-with-fiu-ind-portal.html
+
+**Timeline:** within seven working days of being satisfied the transaction is suspicious (see section 0). A later amendment, GSR 745(E) of 17-10-2023, is listed; its effect on Rule 8 is unverified. https://www.taxmanagementindia.com/visitor/detail_act.asp?ID=22964
+
+**FIU-IND on STR quality**
+- FIU-IND Annual Report 2018-19 lists a "focus on improving quality of reports" and introduced a **facility for online revision of grounds of suspicion when the FIU analyst finds it insufficient or inadequate**. It also has a section on feedback about the usefulness of disseminated STRs. https://fiuindia.gov.in/pdfs/downloads/AnnualReport2018-19.pdf (snippet)
+- We found no explicit FIU-IND text on "defensive filing" [UNVERIFIED gap]. For the concept, cite the UAE CBUAE guidance (defensive filing is a sign of an inefficient monitoring system: https://cbuae.thomsonreuters.com/node/471) and the Egmont Group horizontal analysis (2026), which says defensive or poor-quality STRs reduce FIU effectiveness: https://egmontgroup.org/wp-content/uploads/2026/01/EUII-Group-Horizontal-Analysis-of-IO2-and-IO6-Final-version.pdf
+- The FATF India MER (adopted June 2024, published 19 Sep 2024) rated technical compliance high. We could not retrieve its STR-quality findings (IO.6), so check the full MER by hand: https://fatf-gafi.org/en/publications/Mutualevaluations/India-MER-2024.html ; https://theprint.in/india/fatf-adopts-indias-mutual-evaluation-report-praises-anti-money-laundering-regime-advises-quick-prosecution/2151772
+
+## 2. Cross-border exit of scam proceeds
+- ED, Ahmedabad: more than Rs 100 cr of cyber-fraud proceeds passed through accounts held in others' names, then routed to **Dubai as USDT**. https://english.gujaratsamachar.com/news/gujarat/cyber-fraud-racket-siphons-over-100-crore-via-crypto-ed-files-complaint-in-ahmedabad-court
+- ED: a Rs 303 cr transnational syndicate with 216 mule accounts and a **crypto trail to Dubai** (Jul 2026). https://www.theweek.in/news/india/2026/07/13/ed-uncovers-indian-rs-303-crore-transnational-cyber-fraud-syndicate-10-arrested-crypto-trail-traced-to-dubai.html
+- ED: a Rs 12,000 cr network linked to Southeast Asia, with more than 1,000 mule accounts and shell entities. https://assets.thehansindia.com/news/national/ed-explains-how-mule-accounts-and-crypto-networks-enabled-12000-crore-cyber-fraud-1047606
+- ED press releases: https://enforcementdirectorate.gov.in/sites/default/files/latestnews/Press%20Release-PAO-%20Cyber%20Fraud%20Case-20.11.2025.pdf ; https://enforcementdirectorate.gov.in/sites/default/files/latestnews/PRESS%20RELEASE%20-PAO-PYYPL%20CASE%2003.04.2025%203.pdf (Pyypl, a UAE payment app)
+- ED Hyderabad: Rs 8.46 cr attached across 92 accounts, plus non-KYC CoinDCX accounts used to convert Rs 4.81 cr of USDT. https://telanganatoday.com/hyderabad-ed-attaches-rs-8-46-crore-in-cyber-fraud-probe
+- UP police: mules route proceeds into **USDT (TRC-20) through P2P networks**. https://www.deccanherald.com/amp/story/india%2Futtar-pradesh%2Fup-cyber-mule-accounts-3674185
+- MHA/I4C (as reported): about Rs 1,000 cr a month lost to Southeast Asia-run scams; more than half of the Rs 7,000 cr lost Jan-May 2025 came from Cambodia, Myanmar, Vietnam, Laos and Thailand. https://swarajyamag.com/amp/story/news-brief%2Findia-losing-rs-1000-crore-monthly-to-cyber-scams-run-from-southeast-asia-report ; https://www.outlookindia.com/amp/story/national/spurt-in-cybercrimes-in-india-carried-out-by-organised-gangs-based-in-south-east-asia-govt [primary MHA doc UNVERIFIED]
+- UNODC (via GASA): hawala and underground banking have moved to crypto. https://www.gasa.org/post/unodc-cyber-fraud-underground-banking-and-technological-innovation-fuels-crime-in-se-asia
+
+## 3. Investigation and SAR drafting is a bottleneck
+- FinCEN's official burden estimate is **1.98 hours per SAR**. Industry associations (BPI, ABA and others) said this "substantially underestimates" the effort because it excludes alert review. https://www.consumerfinancemonitor.com/2024/07/29/bsa-filings-and-their-utility-to-law-enforcement-an-industry-viewpoint
+- L2 investigation is commonly cited at 2-8 hours per alert, and 95-99% of alerts do not lead to a SAR. These are vendor and secondary sources [UNVERIFIED]: https://agentfactory.panaversity.org/docs/Business-Domain-Agent-Workflows/banking-domain-agents/aml-tm-ml-sar ; https://www.fluxforce.ai/blog/sar-filing-the-hidden-bottleneck-killing-your-compliance-teams-productivity
+- We found no India-specific hours-per-STR figure [gap].
+
+## 4. Numbers check
+- Rs 22,495 cr (2025), 28.15 lakh complaints, 76% from investment fraud. Verified in press reports of MHA data (see section 0).
+- Mule accounts: 24.67 lakh is earlier; **27.37 lakh as of 31 Jan 2026** (see section 0). The same reporting says Rs 8,031.56 cr of transactions were declined through the Suspect Registry. https://theprint.in/theprint-essential/home-ministry-14c-rs-8031-56-crore-in-fraud/2804402
+- MuleHunter.AI: over 26 banks (May 2026 press).
+- **RBI FREE-AI** (Framework for Responsible and Ethical Enablement of AI), report dated **13 Aug 2025**: **7 Sutras**, **26 recommendations** under **6 pillars**. The Sutras are Trust is the Foundation; People First; Innovation over Restraint; Fairness & Equity; Accountability; **Understandable by Design** (explainability); Safety, Resilience & Sustainability. https://website.rbi.org.in/documents/d/rbi/rbi-free-ai-committee-report_13082025 ; https://rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1306 ; https://kpmg.com/in/en/insights/2025/09/rbis-free-ai-committee-report-in-the-financial-sector.html. The exact human-oversight recommendation wording is [UNVERIFIED]: read the PDF and cite the recommendation number.
+- UCBs: 1,457 (end-Mar 2025).
+
+## 5. IFSCA
+- IFSCA AML/CFT/KYC Guidelines, 2022 were amended by circulars of **5 Jun 2025** (https://ifsca.gov.in/Document/Legal/circular-modification-of-ifsca-aml-ctf-kyc-guidelines-202205062025065419.pdf) and **31 Oct 2025**. The October circular clarifies STR obligations and **prohibits restricting transactions merely because an STR was filed** (tipping-off/de-risking) [secondary: https://law.asia/ifsca-aml-kyc-guidelines/].
+- A **Jan 2026** circular brings **PML Rule 8 into Clause 10.3** and revises guidance on filing through **FIU-IND FINGate (2.0)**. It also requires the Designated Director and Principal Officer details to be sent to FIU-IND and IFSCA. Sources disagree on the date (2 or 15 Jan 2026). https://taxguru.in/finance/ifsca-updates-aml-kyc-guidelines-fingate-2-0-reporting.html ; https://webiis08.mondaq.com/india/financial-services/1731006/refining-the-amlkyc-framework-for-ifscs-an-analysis-of-ifscas-january-2026-circular ; https://www.caalley.com/ifsc26/Circular_20260105_0655.pdf
+- **Implication:** IFSC units file STRs with FIU-IND through FINGate under the same Rule 8 timeline, so the same TraceProof output format applies inside GIFT City.
+- A June 2026 circular requires IFSC financial institutions to transact only through Banking Units or SNRR accounts. https://www.taxmann.com/post/blog/ifsca-mandates-banking-units-or-snrr-accounts-for-ifsc-transactions
+- FinTech Sandbox Framework (16 Mar 2026) has four tracks: Regulatory Sandbox (live testing with limited real customers), **Innovation Sandbox** (non-live testing, the best fit for TraceProof on synthetic or anonymised data), Inter-Operable Sandbox, and Overseas Referral/FinTech Bridge. Contact: fe-sandbox@ifsca.gov.in. Sources are as in section 0. Whether the 2020 "Startup India-registered" condition still applies is [UNVERIFIED].
+
+## 6. Competitors (LLM-drafted SAR/STR)
+| Vendor | What it does | Published hallucination / claim-verification metric? |
+|---|---|---|
+| Hummingbird | Narrative generation plus a **narrative validation** tool that checks the narrative against case data. Its CTO admitted early LLM tests invented facts: "even 99% accuracy" still forces a full check. | **No numeric metric found.** https://www.hummingbird.co/resources/our-explorations-with-ai-narrative-generation ; https://hummingbird.co/resources/using-ai-to-generate-sar-narratives |
+| Unit21 | SAR narrative automation, so analysts review instead of write (Jul 2026). | None found. https://www.unit21.ai/blog/sar-narrative-automation |
+| Oracle FCCM | AI Investigator "AI-generated CS narratives". On 9 Apr 2026 Oracle announced it is embedding **Lucinity**'s AI investigation technology, available within 12 months. | None found. https://www.oracle.com/news/announcement/oracle-brings-new-ai-capabilities-and-agents-to-its-financial-crime-and-compliance-portfolio-2026-04-09/ ; https://docs.oracle.com/en/cloud/saas/readiness/financial-services/2025/fccm-255/255-fccm-wn-f39055.htm |
+| Lucinity | "Luci" copilot (now going into Oracle). | None found [UNVERIFIED]. |
+| Quantexa | Entity resolution and graph analytics; GenAI assistant. | Nothing found in search [UNVERIFIED]. |
+| Wipro | "SAR Narrator", built on AI agents. | None. https://www.wipro.com/partners/intel/articles/transforming-suspicious-activity-reporting-with-agentic-ai/ |
+| Academic | Co-Investigator AI (arXiv 2509.08380) names hallucination as a core SAR-drafting risk. | Some evaluation in the paper. https://arxiv.org/html/2509.08380v2 |
+| Patent | USPTO 12536544: a second GenAI pass validates the narrative against structured SAR data. **This is prior art close to our checker; ours differs because it is deterministic, not LLM-judged.** | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12536544 |
+| Indian vendors | Not researched in depth (e.g., Clari5, Tookitaki, Signzy) [gap]. | - |
+
+**Positioning:** we found no vendor publishing an unsupported-claim rate. TraceProof can publish one (claims rejected by the deterministic checker per draft, and the residual unsupported-claim rate after the checker, measured on a labelled test set). This is the main differentiator, but **only if we report our own measured numbers honestly**.
+
+## 7. Twelve toughest jury questions
+
+1. **"FIU-IND already runs ML on STRs (FINnet 2.0). Why do banks need you?"** FINnet scores reports *after* filing and uses NLP on the grounds-of-suspicion text (yourstory link above). We work *before* filing, at the bank, and raise the quality of the input FINnet reads. FIU-IND already lets analysts send back inadequate grounds of suspicion (AR 2018-19), which shows input quality is a known problem.
+2. **"How is this different from MuleHunter.AI?"** MuleHunter flags mule accounts at more than 26 banks (May 2026 press). It does not draft or justify the STR. We sit downstream of, or alongside, it: we take the flag, explain the network, draft an evidence-cited STR and keep an audit trail. We could consume MuleHunter scores as one evidence item.
+3. **"LLMs hallucinate. Why would a Principal Officer sign this?"** Each sentence must cite evidence IDs, and a deterministic checker (not another LLM) rejects any claim it cannot match to the evidence. A human signs off. The officer stays legally responsible under Rule 8. Hummingbird has publicly described the same hallucination risk (link above).
+4. **"What is your measured hallucination rate?"** Give only our real test-set numbers: drafts checked, claims rejected, residual errors found in human review. Be clear that the data is synthetic or limited. Do not use vendor-style claims.
+5. **"What can the checker *not* catch?"** A claim that cites a real evidence item but draws the wrong inference, omissions, and errors in the evidence itself. The checker verifies support, not truth. This is why human sign-off remains mandatory.
+6. **"Isn't the 90-95% false-positive figure a myth?"** It is an industry estimate (McKinsey-attributed: ">90% at most banks"), not a regulator statistic. Our case does not depend on it: even at 1.98 hours per SAR (FinCEN's own conservative estimate), drafting time adds up.
+7. **"Will this cause defensive filing, more STRs of lower value?"** We are designed against it. The checker rejects claims without evidence, and the counterfactual explanation shows *why* the network is suspicious. Egmont and CBUAE treat defensive filing as a quality problem. Measure the outcome as STR quality, not STR volume.
+8. **"Data residency and privacy (DPDP Act, RBI outsourcing)?"** We deploy on-premise with no customer data leaving the bank, and we can run an open-weights model locally. The hash-chained audit log supports inspection.
+9. **"Does this fit RBI FREE-AI?"** Yes. It maps to "Understandable by Design" (citations and counterfactuals), "Accountability" and "People First" (human sign-off, audit log), and "Trust is the Foundation". Cite the recommendation numbers after reading the PDF.
+10. **"Who buys? Large banks have Oracle and Quantexa."** We target the long tail: 1,457 UCBs (838 Tier-1) plus small finance and payments banks, which carry the same Rule 8 duty but have small compliance teams. Oracle's Lucinity-based features are still "within 12 months" and aimed at large enterprise customers.
+11. **"Why GIFT City / IFSCA?"** The January 2026 IFSCA circular puts PML Rule 8 and FINGate filing into the IFSC AML guidelines (Clause 10.3), so IFSC units need the same STR quality. The 2026 FinTech Innovation Sandbox allows non-live testing. Startups and research institutions are eligible applicants; we would apply as an incorporated startup or with IITGN.
+12. **"Mule money leaves via crypto and overseas. You only see one bank's graph."** True, and we say so. ED cases show USDT and Dubai exits after domestic mule layers. Our value is spotting the domestic layer-1/layer-2 structure before the off-ramp, and recording off-ramp signals (VDA exchange counterparties, remittances) as evidence. Cross-bank visibility belongs to I4C's Suspect Registry and FIU-IND; we export in formats they can consume.
+
+## Open items to verify by hand
+- FIU-IND bank STR field list (Reporting_Format.pdf) and the 2023-24 and 2024-25 annual reports on STR quality.
+- FATF MER 2024, IO.6 text on STR quality.
+- FREE-AI recommendation numbers on human oversight.
+- Primary PIB / Parliament source for 27.37 lakh mule accounts.
+- Whether the 2020 Startup India condition still applies in the 2026 IFSCA sandbox (FAQ Q6).
