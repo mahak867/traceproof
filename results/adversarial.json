@@ -1,0 +1,820 @@
+{
+  "description": "Hard-mode synthetic data; GBM with own + 1-hop neighbour features. Trained on clean ledger; evaluated on the same test accounts of ledgers with attacks applied only to laundering patterns. K = 2% of test accounts. rel_change is relative to the baseline model on the clean ledger (negative = drop). recall_at_k is capped at K/#mules (~0.15) and extra hops add mules, so its drop there is mostly the larger denominator; r_precision = precision at K=#test mules. 'augmented' = training set also includes train-account rows from an independently drawn all-attacks ledger.",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "summary": {
+    "baseline": {
+      "none": {
+        "pr_auc": {
+          "mean": 0.93,
+          "std": 0.005
+        },
+        "pr_auc_rel_change": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "precision_at_k": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "precision_at_k_rel_change": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_at_k": {
+          "mean": 0.151,
+          "std": 0.001
+        },
+        "recall_at_k_rel_change": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "r_precision": {
+          "mean": 0.862,
+          "std": 0.016
+        },
+        "r_precision_rel_change": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "structuring": {
+        "pr_auc": {
+          "mean": 0.896,
+          "std": 0.014
+        },
+        "pr_auc_rel_change": {
+          "mean": -0.037,
+          "std": 0.015
+        },
+        "precision_at_k": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "precision_at_k_rel_change": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_at_k": {
+          "mean": 0.151,
+          "std": 0.003
+        },
+        "recall_at_k_rel_change": {
+          "mean": -0.0,
+          "std": 0.014
+        },
+        "r_precision": {
+          "mean": 0.82,
+          "std": 0.021
+        },
+        "r_precision_rel_change": {
+          "mean": -0.048,
+          "std": 0.024
+        }
+      },
+      "extra_hops": {
+        "pr_auc": {
+          "mean": 0.914,
+          "std": 0.015
+        },
+        "pr_auc_rel_change": {
+          "mean": -0.017,
+          "std": 0.021
+        },
+        "precision_at_k": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "precision_at_k_rel_change": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_at_k": {
+          "mean": 0.127,
+          "std": 0.008
+        },
+        "recall_at_k_rel_change": {
+          "mean": -0.158,
+          "std": 0.054
+        },
+        "r_precision": {
+          "mean": 0.83,
+          "std": 0.016
+        },
+        "r_precision_rel_change": {
+          "mean": -0.036,
+          "std": 0.037
+        }
+      },
+      "jitter": {
+        "pr_auc": {
+          "mean": 0.929,
+          "std": 0.005
+        },
+        "pr_auc_rel_change": {
+          "mean": -0.001,
+          "std": 0.001
+        },
+        "precision_at_k": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "precision_at_k_rel_change": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_at_k": {
+          "mean": 0.151,
+          "std": 0.001
+        },
+        "recall_at_k_rel_change": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "r_precision": {
+          "mean": 0.86,
+          "std": 0.016
+        },
+        "r_precision_rel_change": {
+          "mean": -0.002,
+          "std": 0.002
+        }
+      },
+      "mimicry": {
+        "pr_auc": {
+          "mean": 0.908,
+          "std": 0.03
+        },
+        "pr_auc_rel_change": {
+          "mean": -0.024,
+          "std": 0.027
+        },
+        "precision_at_k": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "precision_at_k_rel_change": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_at_k": {
+          "mean": 0.151,
+          "std": 0.001
+        },
+        "recall_at_k_rel_change": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "r_precision": {
+          "mean": 0.826,
+          "std": 0.03
+        },
+        "r_precision_rel_change": {
+          "mean": -0.041,
+          "std": 0.017
+        }
+      },
+      "combined": {
+        "pr_auc": {
+          "mean": 0.874,
+          "std": 0.046
+        },
+        "pr_auc_rel_change": {
+          "mean": -0.06,
+          "std": 0.046
+        },
+        "precision_at_k": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "precision_at_k_rel_change": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_at_k": {
+          "mean": 0.127,
+          "std": 0.0
+        },
+        "recall_at_k_rel_change": {
+          "mean": -0.161,
+          "std": 0.005
+        },
+        "r_precision": {
+          "mean": 0.782,
+          "std": 0.049
+        },
+        "r_precision_rel_change": {
+          "mean": -0.093,
+          "std": 0.044
+        }
+      }
+    },
+    "augmented": {
+      "none": {
+        "pr_auc": {
+          "mean": 0.932,
+          "std": 0.005
+        },
+        "pr_auc_rel_change": {
+          "mean": 0.002,
+          "std": 0.0
+        },
+        "precision_at_k": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "precision_at_k_rel_change": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_at_k": {
+          "mean": 0.151,
+          "std": 0.001
+        },
+        "recall_at_k_rel_change": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "r_precision": {
+          "mean": 0.854,
+          "std": 0.007
+        },
+        "r_precision_rel_change": {
+          "mean": -0.008,
+          "std": 0.012
+        }
+      },
+      "structuring": {
+        "pr_auc": {
+          "mean": 0.926,
+          "std": 0.009
+        },
+        "pr_auc_rel_change": {
+          "mean": -0.005,
+          "std": 0.011
+        },
+        "precision_at_k": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "precision_at_k_rel_change": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_at_k": {
+          "mean": 0.151,
+          "std": 0.003
+        },
+        "recall_at_k_rel_change": {
+          "mean": -0.0,
+          "std": 0.014
+        },
+        "r_precision": {
+          "mean": 0.853,
+          "std": 0.022
+        },
+        "r_precision_rel_change": {
+          "mean": -0.009,
+          "std": 0.032
+        }
+      },
+      "extra_hops": {
+        "pr_auc": {
+          "mean": 0.913,
+          "std": 0.016
+        },
+        "pr_auc_rel_change": {
+          "mean": -0.018,
+          "std": 0.022
+        },
+        "precision_at_k": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "precision_at_k_rel_change": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_at_k": {
+          "mean": 0.127,
+          "std": 0.008
+        },
+        "recall_at_k_rel_change": {
+          "mean": -0.158,
+          "std": 0.054
+        },
+        "r_precision": {
+          "mean": 0.826,
+          "std": 0.017
+        },
+        "r_precision_rel_change": {
+          "mean": -0.04,
+          "std": 0.037
+        }
+      },
+      "jitter": {
+        "pr_auc": {
+          "mean": 0.932,
+          "std": 0.006
+        },
+        "pr_auc_rel_change": {
+          "mean": 0.001,
+          "std": 0.001
+        },
+        "precision_at_k": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "precision_at_k_rel_change": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_at_k": {
+          "mean": 0.151,
+          "std": 0.001
+        },
+        "recall_at_k_rel_change": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "r_precision": {
+          "mean": 0.857,
+          "std": 0.01
+        },
+        "r_precision_rel_change": {
+          "mean": -0.006,
+          "std": 0.007
+        }
+      },
+      "mimicry": {
+        "pr_auc": {
+          "mean": 0.984,
+          "std": 0.002
+        },
+        "pr_auc_rel_change": {
+          "mean": 0.057,
+          "std": 0.004
+        },
+        "precision_at_k": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "precision_at_k_rel_change": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_at_k": {
+          "mean": 0.151,
+          "std": 0.001
+        },
+        "recall_at_k_rel_change": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "r_precision": {
+          "mean": 0.936,
+          "std": 0.003
+        },
+        "r_precision_rel_change": {
+          "mean": 0.086,
+          "std": 0.018
+        }
+      },
+      "combined": {
+        "pr_auc": {
+          "mean": 0.996,
+          "std": 0.001
+        },
+        "pr_auc_rel_change": {
+          "mean": 0.071,
+          "std": 0.006
+        },
+        "precision_at_k": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "precision_at_k_rel_change": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_at_k": {
+          "mean": 0.127,
+          "std": 0.0
+        },
+        "recall_at_k_rel_change": {
+          "mean": -0.161,
+          "std": 0.005
+        },
+        "r_precision": {
+          "mean": 0.974,
+          "std": 0.007
+        },
+        "r_precision_rel_change": {
+          "mean": 0.13,
+          "std": 0.026
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "seed": 1,
+      "attack": "none",
+      "model": "baseline",
+      "k": 40,
+      "mules_in_test": 264,
+      "pr_auc": 0.924,
+      "recall_at_k": 0.152,
+      "precision_at_k": 1.0,
+      "r_precision": 0.841
+    },
+    {
+      "seed": 1,
+      "attack": "none",
+      "model": "augmented",
+      "k": 40,
+      "mules_in_test": 264,
+      "pr_auc": 0.925,
+      "recall_at_k": 0.152,
+      "precision_at_k": 1.0,
+      "r_precision": 0.845
+    },
+    {
+      "seed": 1,
+      "attack": "structuring",
+      "model": "baseline",
+      "k": 40,
+      "mules_in_test": 267,
+      "pr_auc": 0.889,
+      "recall_at_k": 0.15,
+      "precision_at_k": 1.0,
+      "r_precision": 0.798
+    },
+    {
+      "seed": 1,
+      "attack": "structuring",
+      "model": "augmented",
+      "k": 40,
+      "mules_in_test": 267,
+      "pr_auc": 0.925,
+      "recall_at_k": 0.15,
+      "precision_at_k": 1.0,
+      "r_precision": 0.843
+    },
+    {
+      "seed": 1,
+      "attack": "extra_hops",
+      "model": "baseline",
+      "k": 40,
+      "mules_in_test": 341,
+      "pr_auc": 0.935,
+      "recall_at_k": 0.117,
+      "precision_at_k": 1.0,
+      "r_precision": 0.853
+    },
+    {
+      "seed": 1,
+      "attack": "extra_hops",
+      "model": "augmented",
+      "k": 40,
+      "mules_in_test": 341,
+      "pr_auc": 0.935,
+      "recall_at_k": 0.117,
+      "precision_at_k": 1.0,
+      "r_precision": 0.85
+    },
+    {
+      "seed": 1,
+      "attack": "jitter",
+      "model": "baseline",
+      "k": 40,
+      "mules_in_test": 264,
+      "pr_auc": 0.923,
+      "recall_at_k": 0.152,
+      "precision_at_k": 1.0,
+      "r_precision": 0.841
+    },
+    {
+      "seed": 1,
+      "attack": "jitter",
+      "model": "augmented",
+      "k": 40,
+      "mules_in_test": 264,
+      "pr_auc": 0.924,
+      "recall_at_k": 0.152,
+      "precision_at_k": 1.0,
+      "r_precision": 0.845
+    },
+    {
+      "seed": 1,
+      "attack": "mimicry",
+      "model": "baseline",
+      "k": 40,
+      "mules_in_test": 264,
+      "pr_auc": 0.866,
+      "recall_at_k": 0.152,
+      "precision_at_k": 1.0,
+      "r_precision": 0.788
+    },
+    {
+      "seed": 1,
+      "attack": "mimicry",
+      "model": "augmented",
+      "k": 40,
+      "mules_in_test": 264,
+      "pr_auc": 0.981,
+      "recall_at_k": 0.152,
+      "precision_at_k": 1.0,
+      "r_precision": 0.932
+    },
+    {
+      "seed": 1,
+      "attack": "combined",
+      "model": "baseline",
+      "k": 40,
+      "mules_in_test": 316,
+      "pr_auc": 0.811,
+      "recall_at_k": 0.127,
+      "precision_at_k": 1.0,
+      "r_precision": 0.712
+    },
+    {
+      "seed": 1,
+      "attack": "combined",
+      "model": "augmented",
+      "k": 40,
+      "mules_in_test": 316,
+      "pr_auc": 0.996,
+      "recall_at_k": 0.127,
+      "precision_at_k": 1.0,
+      "r_precision": 0.975
+    },
+    {
+      "seed": 2,
+      "attack": "none",
+      "model": "baseline",
+      "k": 40,
+      "mules_in_test": 264,
+      "pr_auc": 0.932,
+      "recall_at_k": 0.152,
+      "precision_at_k": 1.0,
+      "r_precision": 0.864
+    },
+    {
+      "seed": 2,
+      "attack": "none",
+      "model": "augmented",
+      "k": 40,
+      "mules_in_test": 264,
+      "pr_auc": 0.934,
+      "recall_at_k": 0.152,
+      "precision_at_k": 1.0,
+      "r_precision": 0.86
+    },
+    {
+      "seed": 2,
+      "attack": "structuring",
+      "model": "baseline",
+      "k": 40,
+      "mules_in_test": 258,
+      "pr_auc": 0.915,
+      "recall_at_k": 0.155,
+      "precision_at_k": 1.0,
+      "r_precision": 0.849
+    },
+    {
+      "seed": 2,
+      "attack": "structuring",
+      "model": "augmented",
+      "k": 40,
+      "mules_in_test": 258,
+      "pr_auc": 0.937,
+      "recall_at_k": 0.155,
+      "precision_at_k": 1.0,
+      "r_precision": 0.884
+    },
+    {
+      "seed": 2,
+      "attack": "extra_hops",
+      "model": "baseline",
+      "k": 40,
+      "mules_in_test": 308,
+      "pr_auc": 0.907,
+      "recall_at_k": 0.13,
+      "precision_at_k": 1.0,
+      "r_precision": 0.818
+    },
+    {
+      "seed": 2,
+      "attack": "extra_hops",
+      "model": "augmented",
+      "k": 40,
+      "mules_in_test": 308,
+      "pr_auc": 0.906,
+      "recall_at_k": 0.13,
+      "precision_at_k": 1.0,
+      "r_precision": 0.815
+    },
+    {
+      "seed": 2,
+      "attack": "jitter",
+      "model": "baseline",
+      "k": 40,
+      "mules_in_test": 264,
+      "pr_auc": 0.93,
+      "recall_at_k": 0.152,
+      "precision_at_k": 1.0,
+      "r_precision": 0.86
+    },
+    {
+      "seed": 2,
+      "attack": "jitter",
+      "model": "augmented",
+      "k": 40,
+      "mules_in_test": 264,
+      "pr_auc": 0.933,
+      "recall_at_k": 0.152,
+      "precision_at_k": 1.0,
+      "r_precision": 0.856
+    },
+    {
+      "seed": 2,
+      "attack": "mimicry",
+      "model": "baseline",
+      "k": 40,
+      "mules_in_test": 264,
+      "pr_auc": 0.925,
+      "recall_at_k": 0.152,
+      "precision_at_k": 1.0,
+      "r_precision": 0.83
+    },
+    {
+      "seed": 2,
+      "attack": "mimicry",
+      "model": "augmented",
+      "k": 40,
+      "mules_in_test": 264,
+      "pr_auc": 0.987,
+      "recall_at_k": 0.152,
+      "precision_at_k": 1.0,
+      "r_precision": 0.939
+    },
+    {
+      "seed": 2,
+      "attack": "combined",
+      "model": "baseline",
+      "k": 40,
+      "mules_in_test": 316,
+      "pr_auc": 0.919,
+      "recall_at_k": 0.127,
+      "precision_at_k": 1.0,
+      "r_precision": 0.82
+    },
+    {
+      "seed": 2,
+      "attack": "combined",
+      "model": "augmented",
+      "k": 40,
+      "mules_in_test": 316,
+      "pr_auc": 0.998,
+      "recall_at_k": 0.127,
+      "precision_at_k": 1.0,
+      "r_precision": 0.981
+    },
+    {
+      "seed": 3,
+      "attack": "none",
+      "model": "baseline",
+      "k": 40,
+      "mules_in_test": 267,
+      "pr_auc": 0.935,
+      "recall_at_k": 0.15,
+      "precision_at_k": 1.0,
+      "r_precision": 0.88
+    },
+    {
+      "seed": 3,
+      "attack": "none",
+      "model": "augmented",
+      "k": 40,
+      "mules_in_test": 267,
+      "pr_auc": 0.937,
+      "recall_at_k": 0.15,
+      "precision_at_k": 1.0,
+      "r_precision": 0.858
+    },
+    {
+      "seed": 3,
+      "attack": "structuring",
+      "model": "baseline",
+      "k": 40,
+      "mules_in_test": 269,
+      "pr_auc": 0.883,
+      "recall_at_k": 0.149,
+      "precision_at_k": 1.0,
+      "r_precision": 0.814
+    },
+    {
+      "seed": 3,
+      "attack": "structuring",
+      "model": "augmented",
+      "k": 40,
+      "mules_in_test": 269,
+      "pr_auc": 0.916,
+      "recall_at_k": 0.149,
+      "precision_at_k": 1.0,
+      "r_precision": 0.833
+    },
+    {
+      "seed": 3,
+      "attack": "extra_hops",
+      "model": "baseline",
+      "k": 40,
+      "mules_in_test": 296,
+      "pr_auc": 0.901,
+      "recall_at_k": 0.135,
+      "precision_at_k": 1.0,
+      "r_precision": 0.818
+    },
+    {
+      "seed": 3,
+      "attack": "extra_hops",
+      "model": "augmented",
+      "k": 40,
+      "mules_in_test": 296,
+      "pr_auc": 0.899,
+      "recall_at_k": 0.135,
+      "precision_at_k": 1.0,
+      "r_precision": 0.814
+    },
+    {
+      "seed": 3,
+      "attack": "jitter",
+      "model": "baseline",
+      "k": 40,
+      "mules_in_test": 267,
+      "pr_auc": 0.935,
+      "recall_at_k": 0.15,
+      "precision_at_k": 1.0,
+      "r_precision": 0.88
+    },
+    {
+      "seed": 3,
+      "attack": "jitter",
+      "model": "augmented",
+      "k": 40,
+      "mules_in_test": 267,
+      "pr_auc": 0.938,
+      "recall_at_k": 0.15,
+      "precision_at_k": 1.0,
+      "r_precision": 0.869
+    },
+    {
+      "seed": 3,
+      "attack": "mimicry",
+      "model": "baseline",
+      "k": 40,
+      "mules_in_test": 267,
+      "pr_auc": 0.932,
+      "recall_at_k": 0.15,
+      "precision_at_k": 1.0,
+      "r_precision": 0.861
+    },
+    {
+      "seed": 3,
+      "attack": "mimicry",
+      "model": "augmented",
+      "k": 40,
+      "mules_in_test": 267,
+      "pr_auc": 0.983,
+      "recall_at_k": 0.15,
+      "precision_at_k": 1.0,
+      "r_precision": 0.936
+    },
+    {
+      "seed": 3,
+      "attack": "combined",
+      "model": "baseline",
+      "k": 40,
+      "mules_in_test": 315,
+      "pr_auc": 0.893,
+      "recall_at_k": 0.127,
+      "precision_at_k": 1.0,
+      "r_precision": 0.813
+    },
+    {
+      "seed": 3,
+      "attack": "combined",
+      "model": "augmented",
+      "k": 40,
+      "mules_in_test": 315,
+      "pr_auc": 0.995,
+      "recall_at_k": 0.127,
+      "precision_at_k": 1.0,
+      "r_precision": 0.965
+    }
+  ]
+}
