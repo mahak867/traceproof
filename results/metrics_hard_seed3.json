@@ -1,0 +1,53 @@
+{
+  "seed": 3,
+  "mode": "hard",
+  "detection": {
+    "dataset": {
+      "accounts": 5000,
+      "transactions": 65814,
+      "mule_accounts": 668,
+      "laundering_txns": 1146,
+      "test_accounts": 2000,
+      "alert_budget_k": 40
+    },
+    "rules_baseline": {
+      "pr_auc": 0.309,
+      "recall_at_k": 0.071,
+      "precision_at_k": 0.475
+    },
+    "gbm_own_features": {
+      "pr_auc": 0.915,
+      "recall_at_k": 0.15,
+      "precision_at_k": 1.0
+    },
+    "gbm_graph_features": {
+      "pr_auc": 0.935,
+      "recall_at_k": 0.15,
+      "precision_at_k": 1.0
+    }
+  },
+  "investigation": {
+    "alerts_investigated": 40,
+    "true_positive_alerts": 40,
+    "typology_tag_accuracy_on_tp": 0.8,
+    "counterfactual_flips_below_0.5": 0.95,
+    "median_seconds_per_case_cpu": 0.307,
+    "claims_per_str_median": 8
+  },
+  "claim_checker": {
+    "clean_claims": 337,
+    "clean_claims_verified": 1.0,
+    "false_rejections": 0,
+    "injected_errors_caught": {
+      "fabricated_id": "337/337",
+      "no_evidence": "337/337",
+      "wrong_amount": "257/257",
+      "wrong_count": "80/80",
+      "wrong_party": "257/257",
+      "wrong_time": "177/177",
+      "invented_pattern": "40/40"
+    },
+    "overall_catch_rate": 1.0
+  },
+  "runtime_s": 15.5
+}

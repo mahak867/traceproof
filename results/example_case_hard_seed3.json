@@ -1,0 +1,117 @@
+{
+  "pack": {
+    "account": "ACC04083",
+    "risk": 1.0,
+    "typologies": [
+      "fan_out",
+      "cycle",
+      "cross_border_exit"
+    ],
+    "counterfactual": {
+      "base": 1.0,
+      "after": 0.0,
+      "removed": [
+        "TXN0065592",
+        "TXN0065593"
+      ]
+    },
+    "inflows": [
+      "TXN0065592",
+      "TXN0019042",
+      "TXN0055058",
+      "TXN0009719"
+    ],
+    "outflows": [
+      "TXN0065593",
+      "TXN0014162",
+      "TXN0005576",
+      "TXN0010333",
+      "TXN0045067",
+      "TXN0019831",
+      "TXN0047282",
+      "TXN0038534"
+    ],
+    "exits": [
+      "TXN0014162"
+    ]
+  },
+  "str_claims": [
+    {
+      "text": "Account ACC04083 received 4 credits totalling Rs 2,124,921.29 from 4 distinct remitters.",
+      "evidence": [
+        "TXN0065592",
+        "TXN0019042",
+        "TXN0055058",
+        "TXN0009719"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "It sent 8 debits totalling Rs 2,102,979.12.",
+      "evidence": [
+        "TXN0065593",
+        "TXN0014162",
+        "TXN0005576",
+        "TXN0010333",
+        "TXN0045067",
+        "TXN0019831"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "On 16 Oct 2026 13:41, Rs 2,121,938.59 moved from ACC04919 to ACC04083 via IMPS (TXN0065592).",
+      "evidence": [
+        "TXN0065592"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "On 21 Oct 2026 14:47, Rs 2,276.18 moved from ACC02993 to ACC04083 via IMPS (TXN0019042).",
+      "evidence": [
+        "TXN0019042"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "On 16 Oct 2026 21:26, Rs 2,028,750.91 moved from ACC04083 to ACC02898 via NEFT (TXN0065593).",
+      "evidence": [
+        "TXN0065593"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "On 04 Nov 2026 02:27, Rs 50,661.05 moved from ACC04083 to FX008 via SWIFT (TXN0014162).",
+      "evidence": [
+        "TXN0014162"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "Funds left India: Rs 50,661.05 from ACC04083 to overseas beneficiary FX008 on 04 Nov 2026 02:27 (TXN0014162).",
+      "evidence": [
+        "TXN0014162"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "Model risk 1.00; excluding 2 transfers lowers it to 0.00.",
+      "evidence": [
+        "TXN0065592",
+        "TXN0065593"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "Observed pattern(s): fan out, cycle, cross border exit.",
+      "evidence": [
+        "TXN0065592",
+        "TXN0019042",
+        "TXN0055058",
+        "TXN0009719",
+        "TXN0065593",
+        "TXN0014162"
+      ],
+      "verdict": "verified"
+    }
+  ]
+}

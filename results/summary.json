@@ -1,0 +1,206 @@
+[
+ [
+  "easy",
+  "rules_baseline",
+  "pr_auc",
+  "0.387 \u00b1 0.015"
+ ],
+ [
+  "easy",
+  "rules_baseline",
+  "precision_at_k",
+  "0.650 \u00b1 0.054"
+ ],
+ [
+  "easy",
+  "rules_baseline",
+  "recall_at_k",
+  "0.096 \u00b1 0.009"
+ ],
+ [
+  "easy",
+  "gbm_own_features",
+  "pr_auc",
+  "0.935 \u00b1 0.018"
+ ],
+ [
+  "easy",
+  "gbm_own_features",
+  "precision_at_k",
+  "1.000 \u00b1 0.000"
+ ],
+ [
+  "easy",
+  "gbm_own_features",
+  "recall_at_k",
+  "0.147 \u00b1 0.002"
+ ],
+ [
+  "easy",
+  "gbm_graph_features",
+  "pr_auc",
+  "0.975 \u00b1 0.008"
+ ],
+ [
+  "easy",
+  "gbm_graph_features",
+  "precision_at_k",
+  "1.000 \u00b1 0.000"
+ ],
+ [
+  "easy",
+  "gbm_graph_features",
+  "recall_at_k",
+  "0.147 \u00b1 0.002"
+ ],
+ [
+  "easy",
+  "investigation",
+  "typology_tag_accuracy_on_tp",
+  "0.664"
+ ],
+ [
+  "easy",
+  "investigation",
+  "counterfactual_flips_below_0.5",
+  "0.825"
+ ],
+ [
+  "easy",
+  "investigation",
+  "median_seconds_per_case_cpu",
+  "0.234"
+ ],
+ [
+  "easy",
+  "investigation",
+  "true_positive_alerts",
+  "40.000"
+ ],
+ [
+  "easy",
+  "investigation",
+  "alerts_investigated",
+  "40.000"
+ ],
+ [
+  "easy",
+  "checker",
+  "clean_claims",
+  "324.000"
+ ],
+ [
+  "easy",
+  "checker",
+  "false_rejections",
+  "0.000"
+ ],
+ [
+  "easy",
+  "checker",
+  "overall_catch_rate",
+  "1.000"
+ ],
+ [
+  "hard",
+  "rules_baseline",
+  "pr_auc",
+  "0.309 \u00b1 0.026"
+ ],
+ [
+  "hard",
+  "rules_baseline",
+  "precision_at_k",
+  "0.475 \u00b1 0.061"
+ ],
+ [
+  "hard",
+  "rules_baseline",
+  "recall_at_k",
+  "0.072 \u00b1 0.009"
+ ],
+ [
+  "hard",
+  "gbm_own_features",
+  "pr_auc",
+  "0.906 \u00b1 0.007"
+ ],
+ [
+  "hard",
+  "gbm_own_features",
+  "precision_at_k",
+  "1.000 \u00b1 0.000"
+ ],
+ [
+  "hard",
+  "gbm_own_features",
+  "recall_at_k",
+  "0.151 \u00b1 0.001"
+ ],
+ [
+  "hard",
+  "gbm_graph_features",
+  "pr_auc",
+  "0.930 \u00b1 0.005"
+ ],
+ [
+  "hard",
+  "gbm_graph_features",
+  "precision_at_k",
+  "1.000 \u00b1 0.000"
+ ],
+ [
+  "hard",
+  "gbm_graph_features",
+  "recall_at_k",
+  "0.151 \u00b1 0.001"
+ ],
+ [
+  "hard",
+  "investigation",
+  "typology_tag_accuracy_on_tp",
+  "0.778"
+ ],
+ [
+  "hard",
+  "investigation",
+  "counterfactual_flips_below_0.5",
+  "0.925"
+ ],
+ [
+  "hard",
+  "investigation",
+  "median_seconds_per_case_cpu",
+  "0.282"
+ ],
+ [
+  "hard",
+  "investigation",
+  "true_positive_alerts",
+  "40.000"
+ ],
+ [
+  "hard",
+  "investigation",
+  "alerts_investigated",
+  "40.000"
+ ],
+ [
+  "hard",
+  "checker",
+  "clean_claims",
+  "338.000"
+ ],
+ [
+  "hard",
+  "checker",
+  "false_rejections",
+  "0.000"
+ ],
+ [
+  "hard",
+  "checker",
+  "overall_catch_rate",
+  "1.000"
+ ]
+]

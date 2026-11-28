@@ -1,0 +1,133 @@
+{
+  "pack": {
+    "account": "ACC03335",
+    "risk": 1.0,
+    "typologies": [
+      "fan_in",
+      "cycle",
+      "cross_border_exit"
+    ],
+    "counterfactual": {
+      "base": 1.0,
+      "after": 1.0,
+      "removed": [
+        "TXN0060990",
+        "TXN0056821",
+        "TXN0060195",
+        "TXN0060196",
+        "TXN0060197"
+      ]
+    },
+    "inflows": [
+      "TXN0060191",
+      "TXN0060192",
+      "TXN0060193",
+      "TXN0060194",
+      "TXN0060199",
+      "TXN0060195",
+      "TXN0060196",
+      "TXN0060197",
+      "TXN0060200",
+      "TXN0060198",
+      "TXN0012539",
+      "TXN0040862"
+    ],
+    "outflows": [
+      "TXN0060990",
+      "TXN0056821",
+      "TXN0014922"
+    ],
+    "exits": [
+      "TXN0060998",
+      "TXN0056821"
+    ]
+  },
+  "str_claims": [
+    {
+      "text": "Account ACC03335 received 12 credits totalling Rs 1,187,840.96 from 12 distinct remitters.",
+      "evidence": [
+        "TXN0060191",
+        "TXN0060192",
+        "TXN0060193",
+        "TXN0060194",
+        "TXN0060199",
+        "TXN0060195"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "It sent 3 debits totalling Rs 810,803.90.",
+      "evidence": [
+        "TXN0060990",
+        "TXN0056821",
+        "TXN0014922"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "On 17 Nov 2026 00:00, Rs 116,250.11 moved from ACC04745 to ACC03335 via NEFT (TXN0060191).",
+      "evidence": [
+        "TXN0060191"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "On 17 Nov 2026 01:30, Rs 116,250.11 moved from ACC02545 to ACC03335 via UPI (TXN0060192).",
+      "evidence": [
+        "TXN0060192"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "On 11 Oct 2026 17:12, Rs 432,088.45 moved from ACC03335 to ACC01637 via UPI (TXN0060990).",
+      "evidence": [
+        "TXN0060990"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "On 29 Oct 2026 00:43, Rs 376,716.42 moved from ACC03335 to FX013 via SWIFT (TXN0056821).",
+      "evidence": [
+        "TXN0056821"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "Funds left India: Rs 3,106,631.43 from ACC01998 to overseas beneficiary FX011 on 11 Oct 2026 21:14 (TXN0060998).",
+      "evidence": [
+        "TXN0060998"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "Funds left India: Rs 376,716.42 from ACC03335 to overseas beneficiary FX013 on 29 Oct 2026 00:43 (TXN0056821).",
+      "evidence": [
+        "TXN0056821"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "Model risk 1.00; excluding 5 transfers lowers it to 1.00.",
+      "evidence": [
+        "TXN0060990",
+        "TXN0056821",
+        "TXN0060195",
+        "TXN0060196",
+        "TXN0060197"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "Observed pattern(s): fan in, cycle, cross border exit.",
+      "evidence": [
+        "TXN0060191",
+        "TXN0060192",
+        "TXN0060193",
+        "TXN0060194",
+        "TXN0060199",
+        "TXN0060195"
+      ],
+      "verdict": "verified"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "pack": {
+    "account": "ACC01167",
+    "risk": 1.0,
+    "typologies": [
+      "fan_out",
+      "cycle",
+      "cross_border_exit"
+    ],
+    "counterfactual": {
+      "base": 1.0,
+      "after": 0.0,
+      "removed": [
+        "TXN0065121",
+        "TXN0065122"
+      ]
+    },
+    "inflows": [
+      "TXN0065121",
+      "TXN0023462",
+      "TXN0053326"
+    ],
+    "outflows": [
+      "TXN0065122",
+      "TXN0061330",
+      "TXN0043882",
+      "TXN0010354",
+      "TXN0046669",
+      "TXN0016376"
+    ],
+    "exits": [
+      "TXN0011722"
+    ]
+  },
+  "str_claims": [
+    {
+      "text": "Account ACC01167 received 3 credits totalling Rs 2,946,373.76 from 3 distinct remitters.",
+      "evidence": [
+        "TXN0065121",
+        "TXN0023462",
+        "TXN0053326"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "It sent 6 debits totalling Rs 2,924,218.69.",
+      "evidence": [
+        "TXN0065122",
+        "TXN0061330",
+        "TXN0043882",
+        "TXN0010354",
+        "TXN0046669",
+        "TXN0016376"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "On 22 Oct 2026 13:01, Rs 2,938,364.12 moved from ACC00659 to ACC01167 via IMPS (TXN0065121).",
+      "evidence": [
+        "TXN0065121"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "On 28 Oct 2026 11:42, Rs 7,286.47 moved from ACC03858 to ACC01167 via NEFT (TXN0023462).",
+      "evidence": [
+        "TXN0023462"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "On 22 Oct 2026 17:17, Rs 2,893,576.07 moved from ACC01167 to ACC03601 via UPI (TXN0065122).",
+      "evidence": [
+        "TXN0065122"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "On 27 Oct 2026 09:11, Rs 18,322.68 moved from ACC01167 to ACC02491 via NEFT (TXN0061330).",
+      "evidence": [
+        "TXN0061330"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "Funds left India: Rs 30,627.88 from ACC01441 to overseas beneficiary FX037 on 05 Nov 2026 21:25 (TXN0011722).",
+      "evidence": [
+        "TXN0011722"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "Model risk 1.00; excluding 2 transfers lowers it to 0.00.",
+      "evidence": [
+        "TXN0065121",
+        "TXN0065122"
+      ],
+      "verdict": "verified"
+    },
+    {
+      "text": "Observed pattern(s): fan out, cycle, cross border exit.",
+      "evidence": [
+        "TXN0065121",
+        "TXN0023462",
+        "TXN0053326",
+        "TXN0065122",
+        "TXN0061330",
+        "TXN0043882"
+      ],
+      "verdict": "verified"
+    }
+  ]
+}

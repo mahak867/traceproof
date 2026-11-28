@@ -4,7 +4,7 @@
 
 > Entry for the **GIFT FutureLab Grand Challenge 2026-27** (GIFT City · GIFT-IFI · IIT Gandhinagar)
 > Track: Cybersecurity, fraud prevention and risk management
-> Status: 🟡 **Early-stage concept.** Architecture designed, proof of concept starting.
+> Status: 🟢 **Proof of concept running** on synthetic data. Detection, explanation, evidence-constrained STR drafting and claim checking all work end to end.
 
 ---
 
@@ -41,6 +41,39 @@ The design is aligned to RBI's FREE-AI principles and runs fully on-premise, so 
 | Runs fully on-site | varies | mostly cloud | ✅ |
 | Indian regulatory fit (FIU-IND, IFSCA, FREE-AI) | partial | ❌ | ✅ |
 
+## Proof-of-concept results (Nov 2026)
+
+Run it yourself (about 15 seconds per run, CPU only):
+
+```bash
+pip install -r requirements.txt
+python scripts/run_experiment.py 1 hard   # seed, mode (easy|hard)
+python scripts/summarize.py
+```
+
+**Data.** A synthetic ledger of 5,000 accounts and about 61,000 transactions, with 120 injected laundering cases: fan-in, fan-out, cycle, scatter-gather, and mule chains that exit abroad. **Hard mode** adds camouflage (holds of up to about a day) and 250 legitimate look-alike accounts that also forward money quickly. All figures are the mean of 3 seeds.
+
+| Detection (40-alert budget, 2% of test accounts) | PR-AUC easy | PR-AUC hard | Precision of top-40 alerts, hard |
+|---|---|---|---|
+| Hand-written pass-through rule | 0.39 | 0.31 | 0.48 |
+| Gradient boosting, own-account features | 0.94 | 0.91 | 1.00 |
+| Gradient boosting, own + neighbour (graph) features | **0.98** | **0.93** | **1.00** |
+
+| Investigation and report | Hard mode |
+|---|---|
+| Typology tag accuracy on true alerts | 0.78 |
+| Alerts where removing ≤5 transfers flips the risk below 0.5 (counterfactual found) | 0.93 |
+| Median CPU time from alert to checked STR draft | about 0.3 s |
+| Clean claims wrongly rejected by the checker | 0 / ~340 |
+| Injected errors caught (fake IDs, missing evidence, wrong amount, count, party or time, invented pattern) | 100% |
+
+**Honest limitations.**
+- The data is synthetic and easier than real banking data, so real-world accuracy will be lower.
+- The checker catches 100% of *factual* errors because claims carry structured values. It does **not** judge *relevance*. In our example case it verified a true but weakly related overseas transfer. That is why analyst sign-off stays mandatory.
+- The drafter is currently a template. Swapping in an on-premise LLM and measuring its unsupported-claim rate is the next step.
+
+![money trail](results/fig/case_graph.png)
+
 ## How we will measure it
 
 | Metric | Target |
@@ -66,10 +99,12 @@ Python · PyTorch Geometric · FastAPI · open-weights LLM on-site (Qwen / Llama
 
 ## Roadmap
 
-- [ ] Reproduce the Multi-GNN baseline on AMLworld
+- [x] End-to-end proof of concept on synthetic data (detect → explain → STR → check)
+- [ ] Reproduce the Multi-GNN baseline on IBM AMLworld
 - [ ] Add a cross-border exit pattern and Elliptic data
-- [ ] Explainer and counterfactual engine
-- [ ] Evidence-constrained STR generator and claim checker
+- [x] Explainer and counterfactual engine (v1)
+- [x] Evidence-constrained STR generator (template) and claim checker
+- [ ] Replace the template with an on-premise LLM and measure its unsupported-claim rate
 - [ ] Analyst dashboard and regulator replay view
 - [ ] Hash-chained audit log and kill switch
 - [ ] STR-Bench India v1 release
