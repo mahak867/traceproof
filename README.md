@@ -1,10 +1,20 @@
 # TraceProof
 
-**Explainable, evidence-verified AI for mule-network investigation and suspicious transaction reporting**
+**Explainable, evidence-verified AI for mule-network investigation and suspicious transaction reporting.**
 
-> Entry for the **GIFT FutureLab Grand Challenge 2026-27** (GIFT City · GIFT-IFI · IIT Gandhinagar)
-> Track: Cybersecurity, fraud prevention and risk management
-> Status: 🟢 **Proof of concept running** on synthetic data. Detection, explanation, evidence-constrained STR drafting and claim checking all work end to end.
+TraceProof helps a bank's financial-crime analyst go from a mule-account alert to a checked suspicious transaction report (STR) draft. It scores accounts on a transaction graph, shows which transfers drive each alert, and drafts the report so that every claim must be backed by ledger evidence a deterministic checker can verify.
+
+![TraceProof analyst dashboard: alert queue, money-trail graph and verified STR claims](results/fig/demo_1_overview.png)
+
+| | |
+|---|---|
+| **For** | AML / fraud investigators at banks and fintechs (target user; not yet validated with practitioners) |
+| **Status** | Proof of concept running end to end on synthetic data, plus validation on public Elliptic and IBM AMLworld data |
+| **Stack** | Python, scikit-learn, NetworkX, FastAPI, Cytoscape.js (vendored), Docker Compose; optional local LLM drafter via PyTorch and Transformers |
+| **Run it** | `pip install -r requirements.txt && python -m uvicorn api.main:app --port 8000` |
+| **License** | Not yet chosen (Apache-2.0 planned) |
+
+> Entry for the **GIFT FutureLab Grand Challenge 2026-27** (GIFT City · GIFT-IFI · IIT Gandhinagar), track: Cybersecurity, fraud prevention and risk management.
 
 ---
 
@@ -18,12 +28,12 @@ Detection has improved: tools such as RBI's MuleHunter.AI now flag suspicious ac
 
 ```
 Alert ──► [1] Detect ──► [2] Explain ──► [3] Draft with proof ──► [4] Govern ──► Filed STR
-           Graph NN       Counterfactual    On-site LLM + claim       Analyst sign-off,
-           (Multi-GNN)    subgraph          checker (every fact       audit log, kill switch,
+           Graph features Counterfactual    On-site LLM + claim       Analyst sign-off,
+           (GBM)          subgraph          checker (every fact       audit log, kill switch,
                                             must cite evidence)       regulator replay
 ```
 
-1. **Detect.** Accounts and transfers are modelled as a graph. A graph neural network, built on IBM's open-source [Multi-GNN](https://github.com/IBM/Multi-GNN), scores laundering patterns: fan-in, fan-out, rapid pass-through and cycles.
+1. **Detect.** Accounts and transfers are modelled as a graph. A gradient-boosting model over own-account and neighbour (graph) features scores laundering patterns: fan-in, fan-out, rapid pass-through and cycles. A graph neural network based on IBM's open-source [Multi-GNN](https://github.com/IBM/Multi-GNN) is planned, not yet implemented.
 2. **Explain.** It isolates the transfers that drive each alert and gives a counterfactual, for example *"without these 3 transfers, risk drops from 0.91 to 0.12."*
 3. **Draft with proof.** A language model running on the bank's own servers drafts the STR. It may only state facts that carry an evidence ID. A deterministic checker verifies every ID, amount and date, and rejects anything it cannot prove.
 4. **Govern.** An analyst must approve every report. All outputs and decisions go to a hash-chained, tamper-evident audit log, and a kill switch can disable the AI instantly.
@@ -171,7 +181,9 @@ No real customer data is used or stored in this repository.
 
 ## Planned stack
 
-Python · PyTorch Geometric · FastAPI · open-weights LLM on-site (Qwen / Llama via Ollama or vLLM) · React and Cytoscape.js · Docker Compose · optional post-quantum signatures via liboqs.
+**Implemented:** Python · scikit-learn · NetworkX · FastAPI · Cytoscape.js · Docker Compose · local Qwen2.5 instruct model via Transformers (optional) · optional post-quantum signatures via liboqs.
+
+**Planned:** PyTorch Geometric (Multi-GNN) · on-site LLM serving via Ollama or vLLM.
 
 ## Roadmap
 
