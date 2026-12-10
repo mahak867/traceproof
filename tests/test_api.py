@@ -125,3 +125,44 @@ def test_replay(alerts):
     assert r["status"] == "approved" and r["chain"]["valid"]
     assert [e["event"] for e in r["events"]][:3] == ["alert_opened", "str_drafted", "claim_checked"]
     assert all(x["now"] == "verified" for x in r["recheck"])
+
+
+def test_kill_switch_also_blocks_editing_and_approval(alerts):
+    acc = alerts[6]
+    C.get(f"/api/cases/{acc}/str")  # drafted while AI is on
+    C.post("/api/kill-switch", json=dict(enabled=True))
+    assert C.get(f"/api/cases/{acc}/str").status_code == 423
+    assert C.post(f"/api/cases/{acc}/claims/0", json=dict(text="x")).status_code == 423
+    assert C.post(f"/api/cases/{acc}/decision", json=dict(decision="approve")).status_code == 423
+    # a human can still reject an AI draft while the AI is halted
+    assert C.post(f"/api/cases/{acc}/decision", json=dict(decision="reject", reason="halted")).status_code == 200
+
+
+def test_every_decision_is_audited_with_actor(alerts):
+    acc = alerts[7]
+    C.get(f"/api/cases/{acc}/str")
+    C.post(f"/api/cases/{acc}/decision", json=dict(decision="approve", actor="asha", reason="ok"))
+    ev = [e for e in C.get("/api/audit").json()["entries"] if e["case"] == acc and e["event"] == "analyst_approved"]
+    assert len(ev) == 1 and ev[0]["actor"] == "asha"
+
+
+def test_kill_switch_and_decisions_survive_restart(tmp_path):
+    from traceproof.audit import AuditLog
+    log = AuditLog(tmp_path / "audit.jsonl")
+    log.append("kill_switch", actor="a", enabled=True, reason="halt")
+    log.append("alert_opened", case="ACC1")
+    log.append("analyst_approved", actor="a", case="ACC1", reason="", claims=[])
+    reloaded = AuditLog(tmp_path / "audit.jsonl")
+    assert main._last_kill_switch(reloaded.entries) is True
+    log.append("kill_switch", actor="a", enabled=False, reason="ok")
+    assert main._last_kill_switch(AuditLog(tmp_path / "audit.jsonl").entries) is False
+    assert main._last_kill_switch([]) is False
+
+
+def test_decision_is_restored_from_audit_after_restart(alerts):
+    acc = alerts[8]
+    C.get(f"/api/cases/{acc}/str")
+    C.post(f"/api/cases/{acc}/decision", json=dict(decision="approve"))
+    main.CASES.pop(acc)  # simulate a restart: in-memory cases are gone, audit log remains
+    assert C.get(f"/api/cases/{acc}").json()["status"] == "approved"
+    assert C.post(f"/api/cases/{acc}/decision", json=dict(decision="approve")).status_code == 409
