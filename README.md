@@ -134,7 +134,8 @@ First start builds the synthetic ledger and model (seed 1, hard mode, a few seco
 
 - **Left:** top-40 alert queue. **Centre:** money-trail graph (alert account in orange, counterfactual transfers in red, cross-border exits in purple). Click any transfer to remove it and see the risk rescored live; click again to restore.
 - **Right:** STR draft. Every claim is green (verified against the ledger) or red (rejected, with the reason). Claims are editable inline: change an amount, date, party or count and press Enter to see the checker judge it live. Approval is blocked while any claim is red.
-- **Kill switch** (top right) disables AI drafting instantly; investigation stays available.
+- **Kill switch** (top right) disables AI drafting instantly: viewing, editing and approving a draft all return HTTP 423 while it is on, but investigation and rejecting a draft stay available. Its state is recovered from the audit log on restart, so a restart cannot silently re-enable the AI. A decision already in the audit log is also restored, so a case cannot be approved or rejected twice.
+- **Demo limitation:** the analyst identity (`actor`) is self-declared in the request and there is no login or four-eyes check. The audit log records who *claimed* to act; real deployments need SSO/role checks in front of these endpoints.
 - **Regulator replay** tab: every AI output and human decision in a SHA-256 hash-chained audit log (`traceproof/audit.py`), the chain-valid indicator, the final claims re-checked against the ledger, and a "simulate tampering" button that edits a copy of the log to show the chain breaking.
 
 API docs: http://localhost:8000/docs. Tests: `pytest -q`. Screenshots: `python scripts/demo_screenshots.py` (writes `results/fig/demo_*.png`). Post-quantum (ML-DSA) signing of audit entries switches on automatically if `liboqs-python` is installed; it is not required.
