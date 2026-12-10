@@ -91,7 +91,17 @@ _audit_path = os.environ.get("TRACEPROOF_AUDIT_PATH", str(ROOT / "data" / "audit
 if _audit_path:
     Path(_audit_path).parent.mkdir(parents=True, exist_ok=True)
 AUDIT = AuditLog(_audit_path or None)
-STATE = dict(kill_switch=False)
+
+
+def _last_kill_switch(entries) -> bool:
+    """Kill-switch state is recovered from the audit log, so a restart cannot silently re-enable the AI."""
+    for e in reversed(entries):
+        if e["event"] == "kill_switch":
+            return bool(e["data"].get("enabled"))
+    return False
+
+
+STATE = dict(kill_switch=_last_kill_switch(AUDIT.entries))
 CASES: dict[str, dict] = {}
 _clock = threading.Lock()
 
@@ -124,6 +134,10 @@ def get_case(acc: str, actor="system") -> dict:
         pack = report.evidence_pack(sub, acc, tags, cf, cf["base"], exits)
         case = dict(account=acc, sub=sub, pack=pack, claims=None, removed=[], status="open",
                     opened_at=time.time(), seconds_to_explain=round(time.time() - t0, 3))
+        # A decision already in the audit log survives a restart: a case cannot be decided twice.
+        for e in AUDIT.for_case(acc):
+            if e["event"] in ("analyst_approved", "analyst_rejected"):
+                case["status"] = "approved" if e["event"] == "analyst_approved" else "rejected"
         CASES[acc] = case
         AUDIT.append("alert_opened", actor=actor, case=acc, risk=pack["risk"], typologies=tags,
                      model=MODEL_VERSION, counterfactual=cf)
